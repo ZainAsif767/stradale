@@ -12,7 +12,12 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    ignores: [".next/**", "qa-shots/**", "node_modules/**"],
+    rules: {
+      "@next/next/no-img-element": "off",
+    },
+  },
+  {
+    ignores: ["motion-lab/**", "qa/**", ".next/**"],
   },
 ];
 

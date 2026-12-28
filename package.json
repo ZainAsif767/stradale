@@ -1,46 +1,26 @@
 {
-  "name": "stradale",
-  "version": "1.0.0",
+  "name": "stradale-v3",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3201",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint src tests next.config.ts --max-warnings=0",
-    "typecheck": "tsc --noEmit",
-    "test": "tsc --skipLibCheck --strict --module commonjs --target es2022 --outDir .next/tests tests/stradale.test.ts && node .next/tests/tests/stradale.test.js",
-    "theme:build": "pnpm exec astryx theme build src/theme/stradaleTheme.ts --out generated/stradale.css"
+    "start": "next start -p 3201",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astryxdesign/cli": "^0.7.36",
-    "@astryxdesign/core": "^0.7.36",
-    "@astryxdesign/theme-neutral": "^0.7.36",
-    "@react-three/drei": "^10.0.8",
-    "@react-three/fiber": "^9.1.2",
-    "@react-three/postprocessing": "^3.0.4",
-    "@stylexjs/stylex": "^0.19.2",
-    "framer-motion": "^12.12.1",
-    "gsap": "^3.13.0",
-    "lenis": "^1.3.3",
-    "lucide-react": "^0.511.0",
     "next": "15.5.31",
-    "postprocessing": "^6.37.3",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "three": "^0.176.0"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@stylexswc/nextjs-plugin": "^0.20.3",
-    "@tailwindcss/postcss": "^4.1.7",
-    "@types/node": "^22.15.18",
-    "@types/react": "^19.1.4",
-    "@types/react-dom": "^19.1.4",
-    "@types/three": "^0.176.0",
-    "eslint": "^9.27.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.25.0",
     "eslint-config-next": "15.5.31",
-    "playwright-core": "^1.66.1",
-    "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3"
   }
 }

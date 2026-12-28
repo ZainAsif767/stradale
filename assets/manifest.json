@@ -1,0 +1,51 @@
+{
+  "vehicle": "Stradale Tipo 01",
+  "sourceDirectory": "/workspace/commission-v3/reference/Tipo-01/",
+  "immutableCommit": "8f1acd7",
+  "verifiedAt": "2026-12-28T15:15:32.576Z",
+  "continuityPolicy": "All six Tipo-01 plates are byte-identical copies of the original commission reference files. No substitute vehicle or altered exterior renders are permitted.",
+  "assets": [
+    {
+      "file": "public/tipo-01/hero-01-approach.jpg",
+      "role": "exterior-front-three-quarter",
+      "dimensions": "1280x720",
+      "bytes": 356011,
+      "sha256": "f6f06914116fd5bf3be7756fc625d362531c36a68a6a6b602941835094c8ab51"
+    },
+    {
+      "file": "public/tipo-01/hero-02-profile.jpg",
+      "role": "exterior-side-profile",
+      "dimensions": "1280x720",
+      "bytes": 235147,
+      "sha256": "7773406f3ba579eb32e6be6814f2799f73763a6f4d0f1fa8e20203f0aba088b0"
+    },
+    {
+      "file": "public/tipo-01/hero-03-v12.jpg",
+      "role": "detail-powertrain-v12",
+      "dimensions": "1280x720",
+      "bytes": 479636,
+      "sha256": "037838a324ce5c211d32dd7e1bd7f4e0940d0489ceff9ce28abfbadb63698016"
+    },
+    {
+      "file": "public/tipo-01/plate-01-monocoque.jpg",
+      "role": "detail-structure-monocoque",
+      "dimensions": "1152x864",
+      "bytes": 393982,
+      "sha256": "71931aa3a8f8277d0afe24b464c5ec2d75563a48ffceaf922434910c0c3d8c93"
+    },
+    {
+      "file": "public/tipo-01/plate-02-aero.jpg",
+      "role": "detail-rear-diffuser-exhaust",
+      "dimensions": "1152x864",
+      "bytes": 276274,
+      "sha256": "c4e201d8e4bf338a47510492226ab60da349326d4300501658347d1e9e23b721"
+    },
+    {
+      "file": "public/tipo-01/plate-03-cockpit.jpg",
+      "role": "detail-cockpit-shifter",
+      "dimensions": "1152x864",
+      "bytes": 273196,
+      "sha256": "77143053b2cd119473cf6dc64334d2699e6e5e8aecfa28237e3d941fefb4249d"
+    }
+  ]
+}
