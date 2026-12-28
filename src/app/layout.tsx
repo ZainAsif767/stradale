@@ -1,46 +1,23 @@
-import type { Metadata, Viewport } from "next"
-import localFont from "next/font/local"
 import "./globals.css"
+import type { Metadata } from "next"
+import { Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google"
 
-const display = localFont({
-  src: [
-    { path: "./fonts/cormorant-garamond-500.woff2", weight: "500" },
-    { path: "./fonts/cormorant-garamond-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "./fonts/cormorant-garamond-300.woff2", weight: "300" },
-    { path: "./fonts/cormorant-garamond-400.woff2", weight: "400" },
-    { path: "./fonts/cormorant-garamond-600.woff2", weight: "600" },
-  ],
-  display: "swap", variable: "--font-display", adjustFontFallback: "Times New Roman"
+const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--stradale-sans" })
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--stradale-serif"
 })
-
-const sans = localFont({
-  src: [
-    { path: "./fonts/space-grotesk-400.woff2", weight: "400" },
-    { path: "./fonts/space-grotesk-500.woff2", weight: "500" },
-    { path: "./fonts/space-grotesk-600.woff2", weight: "600" },
-    { path: "./fonts/space-grotesk-700.woff2", weight: "700" }
-  ],
-  display: "swap", variable: "--font-sans"
-})
-
-const mono = localFont({
-  src: [
-    { path: "./fonts/jetbrains-mono-400.woff2", weight: "400" },
-    { path: "./fonts/jetbrains-mono-500.woff2", weight: "500" },
-    { path: "./fonts/jetbrains-mono-600.woff2", weight: "600" }
-  ],
-  display: "swap", variable: "--font-mono", adjustFontFallback: false
-})
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--stradale-mono", adjustFontFallback: false })
 
 export const metadata: Metadata = {
-  title: "STRADALE — The shape of speed",
-  description: "Explore the aerodynamics, V12 hybrid powertrain and bespoke materials of the Stradale Tipo 01."
+  title: "Stradale Tipo 01 — Modena, Italia",
+  description: "Explore the Tipo 01, a naturally aspirated V12 limited to fourteen chassis. Configure its aerodynamics and compare simulated laps across three circuits."
 }
 
-export const viewport: Viewport = { themeColor: "#08090B", viewportFit: "cover" }
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+  return <html lang="en" data-theme="light" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
     <body>{children}</body>
   </html>
 }
