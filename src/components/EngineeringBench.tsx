@@ -1,70 +1,78 @@
-import { memo, useMemo, useState, type CSSProperties } from "react"
+import { memo, useMemo, useState } from "react"
 import { aero, brakes, configurationName, presets, reference, simulateBuild, tubs, wheels, type Build } from "@/engine/physics"
 import { circuits, lapTime, simulateLap } from "@/engine/telemetry"
-import { model, units } from "./instrument"
-import PerformancePlot from "./PerformancePlot"
+import { bench, hero, model, nav, units } from "./instrument"
+import { circuitName, setup } from "./EngineeringBench.copy"
+import { Adjustment, LapPlot, PerformancePlot, Select } from "./PerformancePlot"
 import { CommissionPreview, SetupSheet } from "./SetupSheet"
+import styles from "./EngineeringBench.module.css"
 
 interface Props {
   build: Build
   setBuild: (value: Build) => void
   speed: number
+  setSpeed: (value: number) => void
   imperial: boolean
   setImperial: (value: boolean) => void
 }
 
 const hardware = [["tub", tubs], ["wheels", wheels], ["brakes", brakes]] as const
 const base = simulateBuild(reference)
-const circuitName = (key: string) => key === "Imola" ? "Imola GP" : key
 
-function delta(value: number, digits: number, suffix: string, positive: string, negative: string) {
+function delta(value: number, digits: number, suffix: string, labels: readonly [string, string]) {
   const change = Math.abs(value).toFixed(digits)
-  return Number(change) ? `${change} ${suffix} ${value > 0 ? positive : negative}` : "unchanged"
+  return Number(change) ? `${change} ${suffix} ${labels[value > 0 ? 0 : 1]}` : setup.unchanged
 }
 
 function Controls({ build, setBuild }: Pick<Props, "build" | "setBuild">) {
-  const selected = configurationName(build)
   return (
-    <section className="controls">
-      <h3>Chassis setup</h3>
-      <div className="presets" role="group" aria-label="Presets">
-        {Object.entries(presets).map(([name, config]) => (
-          <button key={name} onClick={() => setBuild(config)} aria-pressed={name === selected}>
-            {name}{config === reference && <small>Baseline</small>}
-          </button>
-        ))}
-      </div>
+    <section className={styles.controls}>
+      <h3>{setup.hardware}</h3>
       {(["splitter", "wing"] as const).map(key => {
         const max = key === "splitter" ? 6 : 14
         return (
-          <div className="adjust" key={key}>
-            <label htmlFor={key}>{key === "splitter" ? "Front splitter" : "Rear wing"}<output htmlFor={key}>{build[key]} / {max}</output></label>
-            <input type="range" id={key} min={0} max={max} value={build[key]} style={{ "--fill": 100 * build[key] / max + "%" } as CSSProperties}
-              onChange={event => setBuild({ ...build, [key]: event.target.valueAsNumber })} />
-          </div>
+          <Adjustment key={key} id={key} label={setup[key]} min={0} max={max} value={build[key]}
+            readout={build[key] + " / " + max} onChange={value => setBuild({ ...build, [key]: value })} />
         )
       })}
-      <div className="switches">
-        {(["active", "valves"] as const).map(key => (
-          <button key={key} role="switch" aria-checked={build[key]} onClick={() => setBuild({ ...build, [key]: !build[key] })}>
-            {key === "active" ? "Active aero" : "Exhaust valves"}<span>{build[key] ? "On" : "Off"}</span>
-          </button>
-        ))}
-      </div>
-      {hardware.map(([key, choices]) => (
-        <label key={key} className="hardware">{key}
-          <select value={build[key]} onChange={event => setBuild({ ...build, [key]: event.target.value })}>
-            {choices.map(choice => <option key={choice}>{choice}</option>)}
-          </select>
-        </label>
+      {(["active", "valves"] as const).map(key => (
+        <button key={key} className={styles.toggle} role="switch" aria-label={setup[key]} aria-checked={build[key]}
+          onClick={() => setBuild({ ...build, [key]: !build[key] })}>
+          {setup[key]}<span>{build[key] ? setup.on : setup.off}</span>
+        </button>
       ))}
-      <button className="reset" onClick={() => setBuild(reference)}>Reset to baseline</button>
+      {hardware.map(([key, choices]) => (
+        <Select key={key} label={setup[key]} value={build[key]} onChange={value => setBuild({ ...build, [key]: value })}>
+          {choices.map(choice => <option key={choice}>{choice}</option>)}
+        </Select>
+      ))}
     </section>
   )
 }
 
-function EngineeringBench({ build, setBuild, imperial, setImperial, speed }: Props) {
-  const [circuit, setCircuit] = useState("Monza GP")
+function StaticPresets() {
+  return (
+    <noscript>
+      <style>{`.${styles.interactive} {display:none !important}`}</style>
+      <div className={styles.static}>
+        <table>
+          <caption>{setup.presets}</caption>
+          <thead><tr><th>{nav[3].label}</th><th>kg</th><th>PS</th><th>kgf</th><th>{setup.time}</th></tr></thead>
+          <tbody>
+            {Object.entries(presets).map(([name, build]) => {
+              const stats = simulateBuild(build)
+              return <tr key={name}><th scope="row">{name}</th><td>{stats.mass}</td><td>{stats.power}</td><td>{stats.downforce}</td><td>{stats.acceleration.toFixed(2)}</td></tr>
+            })}
+          </tbody>
+        </table>
+        <p>{setup.presetInfo}</p>
+      </div>
+    </noscript>
+  )
+}
+
+function EngineeringBench({ build, setBuild, imperial, setImperial, speed, setSpeed }: Props) {
+  const [circuit, setCircuit] = useState<string>(setup.initialCircuit)
   const stats = useMemo(() => simulateBuild(build), [build])
   const lap = useMemo(() => simulateLap(build, circuit), [build, circuit])
   const original = useMemo(() => simulateLap(reference, circuit), [circuit])
@@ -74,22 +82,24 @@ function EngineeringBench({ build, setBuild, imperial, setImperial, speed }: Pro
   const test = unit.velocity(200)
   const currentSpeed = unit.velocity(speed) + " " + unit.speed
   const change = {
-    load: delta(unit.weight(load.total - aero(reference, speed).total), 1, unit.force, "higher", "lower"),
-    balance: delta(stats.balance - base.balance, 2, "percentage points", "forward", "rearward"),
-    acceleration: delta(stats.acceleration - base.acceleration, 3, "s", "slower", "faster"),
-    braking: delta(unit.length(stats.braking - base.braking), 2, unit.distance, "longer", "shorter"),
-    time: delta(lap.time - original.time, 3, "s", "slower", "faster")
+    load: delta(unit.weight(load.total - aero(reference, speed).total), 1, unit.force, setup.loadChange),
+    balance: delta(stats.balance - base.balance, 2, setup.points, setup.balanceChange),
+    acceleration: delta(stats.acceleration - base.acceleration, 3, "s", setup.accelerationChange),
+    braking: delta(unit.length(stats.braking - base.braking), 2, unit.distance, setup.brakingChange),
+    time: delta(lap.time - original.time, 3, "s", setup.accelerationChange)
   }
 
+  const acceleration = `0–${test} ${unit.speed}`
+  const braking = `${test}–0 ${unit.speed}`
   const sheet = {
-    Chassis: "Stradale Tipo 01 · 001/012",
+    Chassis: setup.chassis,
     Setup: name,
-    Baseline: "Pista Active",
-    Units: imperial ? "Imperial" : "Metric",
+    Baseline: setup.baselineName,
+    Units: imperial ? setup.imperial : setup.metric,
     "Front splitter": String(build.splitter),
     "Rear wing": String(build.wing),
-    "Active aero": build.active ? "On" : "Off",
-    "Exhaust valves": build.valves ? "Open" : "Closed",
+    "Active aero": build.active ? setup.on : setup.off,
+    "Exhaust valves": build.valves ? setup.open : setup.closed,
     Tub: build.tub,
     Wheels: build.wheels,
     Brakes: build.brakes,
@@ -98,9 +108,9 @@ function EngineeringBench({ build, setBuild, imperial, setImperial, speed }: Pro
     "Flow speed": currentSpeed,
     Downforce: unit.weight(load.total).toFixed(1) + " " + unit.force,
     Drag: unit.weight(load.drag).toFixed(1) + " " + unit.force,
-    "Aero balance": stats.balance.toFixed(2) + "% front",
-    [`0–${test} ${unit.speed}`]: stats.acceleration.toFixed(3) + " s",
-    [`${test}–0 ${unit.speed}`]: unit.length(stats.braking).toFixed(2) + " " + unit.distance,
+    "Aero balance": stats.balance.toFixed(2) + "% " + setup.front,
+    [acceleration]: stats.acceleration.toFixed(3) + " s",
+    [braking]: unit.length(stats.braking).toFixed(2) + " " + unit.distance,
     Circuit: circuitName(circuit),
     "Baseline lap": lapTime(original.time),
     "Altered lap": lapTime(lap.time),
@@ -108,52 +118,72 @@ function EngineeringBench({ build, setBuild, imperial, setImperial, speed }: Pro
     Source: model
   }
 
+  const comparisons = [
+    [setup.downforce + " · " + currentSpeed, sheet.Downforce, change.load],
+    [setup.balance, sheet["Aero balance"], change.balance],
+    [acceleration, sheet[acceleration], change.acceleration],
+    [braking, sheet[braking], change.braking],
+    [sheet.Circuit, sheet["Altered lap"], change.time],
+  ]
+
   return (
-    <section className="bench" id="setup" aria-labelledby="bench-title">
-      <div className="bench-head">
-        <div>
-          <p className="small">04 / Tipo 01 · {name}</p>
-          <h2 id="bench-title" tabIndex={-1}>Engineering bench</h2>
-          <p className="small">{model}</p>
+    <>
+      <section id="setup" className={styles.bench} aria-labelledby="bench-title">
+        <header className={`${styles.header} align-in`}>
+          <div>
+            <p className={`eyebrow ${styles.chapter}`}><span>{setup.chapter}</span><span>/</span>{nav[3].label} · {hero.title}</p>
+            <h2 className="display" id="bench-title">{bench.title}</h2>
+          </div>
+          <p className={`${styles.intro} ${styles.interactive}`}>{bench.description}</p>
+          <div className={`${styles.units} ${styles.interactive}`} role="group" aria-label={setup.units}>
+            <button aria-pressed={!imperial} onClick={() => setImperial(false)}>{setup.metric}</button>
+            <button aria-pressed={imperial} onClick={() => setImperial(true)}>{setup.imperial}</button>
+          </div>
+        </header>
+        <StaticPresets />
+        <div className={styles.interactive}>
+          <div className={styles.presets} role="group" aria-label={setup.presets}>
+            {Object.entries(presets).map(([preset, config]) => (
+              <button key={preset} onClick={() => setBuild(config)} aria-pressed={name === preset}>{preset}</button>
+            ))}
+            <button className={styles.reset} onClick={() => setBuild(reference)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7">
+                <path d="M4 3v7h7M4 10a8.5 8.5 0 1 1 1.2 7" />
+              </svg>
+              {setup.reset}
+            </button>
+          </div>
+          <div className={styles.grid}>
+            <Controls build={build} setBuild={setBuild} />
+            <PerformancePlot build={build} speed={speed} setSpeed={setSpeed} unit={unit} />
+            <section className={styles.lap}>
+              <h3>{setup.lap}</h3>
+              <Select label={setup.circuit} value={circuit} onChange={setCircuit}>
+                {Object.keys(circuits).map(key => <option key={key} value={key}>{circuitName(key)}</option>)}
+              </Select>
+              <LapPlot key={circuit} circuit={circuit} lap={lap} original={original} unit={unit} />
+            </section>
+          </div>
+          <section className={styles.comparison}>
+            <div className={styles.title}>
+              <h3>{setup.comparison} {setup.baselineName}</h3>
+              <p>{name} · {sheet.Mass} · {sheet.Power}</p>
+            </div>
+            <dl>
+              {comparisons.map(([label, value, difference]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}<small>{difference}</small></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
-        <div className="units" role="group" aria-label="Units">
-          <button aria-pressed={!imperial} onClick={() => setImperial(false)}>Metric</button>
-          <button aria-pressed={imperial} onClick={() => setImperial(true)}>Imperial</button>
-        </div>
-      </div>
-      <div className="bench-grid">
-        <Controls build={build} setBuild={setBuild} />
-        <PerformancePlot build={build} speed={speed} unit={unit} />
-        <section className="lap">
-          <h3>Lap simulation</h3>
-          <label>Circuit
-            <select value={circuit} onChange={event => setCircuit(event.target.value)}>
-              {Object.keys(circuits).map(key => <option key={key} value={key}>{circuitName(key)}</option>)}
-            </select>
-          </label>
-          <svg viewBox="0 0 300 160" aria-label={circuitName(circuit) + " circuit outline"} role="img">
-            <polyline points={lap.data.map(point => point.x + "," + point.y).join(" ")} stroke="#bac2cc" strokeWidth="2" />
-            <circle cx={lap.data[0].x} cy={lap.data[0].y} r="5" fill="var(--signal)" />
-          </svg>
-          <table>
-            <thead><tr><th>Time</th><th>Baseline</th><th>Altered</th></tr></thead>
-            <tbody>
-              {lap.sectors.map((time, i) => <tr key={i}><th scope="row">S{i + 1}</th><td>{original.sectors[i].toFixed(3)}</td><td>{time.toFixed(3)}</td></tr>)}
-              <tr><th scope="row">Lap</th><td>{lapTime(original.time)}</td><td>{lapTime(lap.time)}</td></tr>
-            </tbody>
-          </table>
-        </section>
-        <section className="summary">
-          <h3>Compared with Pista Active</h3>
-          <p>{sheet.Mass} · {sheet.Power} · {sheet["Aero balance"]}</p>
-          <p>At {currentSpeed}, downforce is {change.load}. Aero balance is {change.balance}.</p>
-          <p>Acceleration from 0–{test} {unit.speed} takes {stats.acceleration.toFixed(3)} s ({change.acceleration}). Braking from {test}–0 {unit.speed} takes {unit.length(stats.braking).toFixed(2)} {unit.distance} ({change.braking}).</p>
-          <p>The simulated lap at {circuitName(circuit)} is {change.time}.</p>
-        </section>
+        <p className={styles.disclaimer}>{bench.disclaimer}</p>
         <SetupSheet sheet={sheet} />
-        <CommissionPreview />
-      </div>
-    </section>
+      </section>
+      <CommissionPreview />
+    </>
   )
 }
 

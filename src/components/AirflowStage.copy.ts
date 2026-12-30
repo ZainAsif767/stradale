@@ -1,0 +1,15 @@
+export const flow = {
+  chapter: "02",
+  telemetry: "Live telemetry",
+  speed: "Flow speed",
+  load: "Downforce",
+  balance: "Front balance",
+  play: "Play airflow",
+  pause: "Pause airflow",
+  views: "Airflow views",
+  exterior: "Exterior",
+  compare: "Split view",
+  slider: "Section line",
+  quarter: "Front quarter",
+  features: "Twin-channel S-duct, recessed LED projectors and a carbon splitter with upturned endplates.",
+}

@@ -1,141 +1,156 @@
-import { useState, type CSSProperties } from "react"
-import { type Build } from "@/engine/physics"
-import { ease, model, plates, profile } from "./instrument"
-import { Cutaway, DrawingDefinitions, Ground, Labels } from "./Drawing"
-import Approach from "./Approach"
-import { Streamlines } from "./Streamlines"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { aero, type Build } from "@/engine/physics"
+import { airflow, gallery, model, nav, plates, units } from "./instrument"
+import { flow } from "./AirflowStage.copy"
+import { useRange } from "./useRange"
+import Tunnel from "./tunnel/Tunnel"
+import styles from "./AirflowStage.module.css"
 
 interface Props {
-  p: number
-  width: number
-  height: number
   speed: number
   build: Build
-  reduced: boolean
-  select: (p: number, instant?: boolean) => void
+  imperial: boolean
+  setSpeed: (speed: number) => void
 }
 
-function Assembly({ p, select }: Pick<Props, "p" | "select">) {
-  const index = Math.max(0, Math.min(3, Math.floor((p - 70) / 3.75)))
-  const plate = plates[index]
-  return (
-    <section className="assembly" style={{ opacity: ease(p, 69, 70.5) * (1 - ease(p, 85, 87)) }} aria-label="Mechanical detail">
-      <div className="assembly-body">
-        <figure className={index ? undefined : "wide"}>
-          <img src={plate.src} alt={plate.title} loading="lazy" decoding="async" />
-          {plate.targets.map(([x, y], i) => <span key={i} aria-hidden="true" style={{ left: x + "%", top: y + "%" }}>{i + 1}</span>)}
-        </figure>
-        <div className="notes" aria-live="polite">
-          <div className="small">Assembly 0{index + 1} / 04</div>
-          <h2>{plate.title}</h2>
-          <ol>{plate.notes.map(note => <li key={note}>{note}</li>)}</ol>
-        </div>
-      </div>
-      <div className="plate-tabs" role="group" aria-label="Select assembly">
-        {plates.map(({ name }, i) => <button key={name} aria-pressed={i === index} onClick={() => select(72 + i * 3.75, true)}>{name}</button>)}
-      </div>
-    </section>
-  )
-}
+const modes = [flow.exterior, flow.compare, airflow.cutaway]
 
-function StageControls({ p, reduced, select, paused, pause }: Pick<Props, "p" | "reduced" | "select"> & { paused: boolean, pause: () => void }) {
-  const underbody = (p >= 55 && p < 69) || (p >= 87 && p < 90)
-  const mechanical = p >= 69 && p < 87
-  const front = p >= 10 && p < 25
-  const target = p < 10 ? 17 : p < 25 ? 34 : p < 39 ? 42 : 100
-  const label = p < 10 ? "Follow the air" : p < 25 ? "Front quarter" : p < 39 ? "Side profile" : "Reassembly"
+function Telemetry({ build, imperial, speed, setSpeed }: Props) {
+  const load = aero(build, speed)
+  const unit = units(imperial)
+  const velocity = unit.velocity(speed)
+  const input = useRange(setSpeed)
+  const readings = [
+    [flow.speed, velocity, unit.speed],
+    [flow.load, Math.round(unit.weight(load.total)), unit.force],
+    [flow.balance, (load.front / load.total * 100).toFixed(1), "%"],
+  ]
   return (
-    <div className="control-row" data-cut={underbody}>
-      {!mechanical && (
-        <div className="stage-action">
-          {underbody ? <h2 className="cut-caption">Illustrative orthographic cutaway · Matched to Tipo 01 silhouette</h2> :
-            p >= 39 && p < 55 ? (
-              <>
-                <h2 className="sr-only">Airflow</h2>
-                <div className="legend"><span>Primary flow</span><span>Velocity field</span></div>
-                {reduced && <button className="next-view" onClick={() => select(64)}>Cutaway ›</button>}
-              </>
-            ) : (
-              <h2><button className="advance" onClick={() => select(target)}>
-                <span className="arrow" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2V17M3 10L10 17L17 10" /></svg></span>
-                {label}
-              </button></h2>
-            )}
-          {front && <span className="mobile-notes">S-duct hood vent · Carbon front splitter endplates · Recessed LED projectors</span>}
-          {underbody && <span className="mobile-notes">Splitter · Venturi throat · Diffuser</span>}
+    <div className={styles.instruments}>
+      <dl className={styles.meters} aria-label={flow.telemetry}>
+        {readings.map(([name, value, suffix], index) => (
+          <div key={name}>
+            <dt className="eyebrow">{index === 0 ? <label htmlFor="flow-speed">{name}</label> : name}</dt>
+            <dd><output htmlFor="flow-speed" aria-live="off">{value}</output> <span>{suffix}</span></dd>
+          </div>
+        ))}
+      </dl>
+      <div className={styles.gauge} style={{ "--fill": (speed - 40) / 2.8 + "%" } as CSSProperties}>
+        <input type="range" id="flow-speed" min="40" max="320" value={speed}
+          aria-valuetext={velocity + " " + unit.speed} {...input} />
+        <div className={styles.ticks} aria-hidden="true">
+          {[40, 110, 180, 250, 320].map(value => <span key={value}>{unit.velocity(value)}</span>)}
         </div>
-      )}
-      <div className="model small">{model}</div>
-      {!mechanical && !reduced && (
-        <button className="pause" aria-label={paused ? "Play airflow" : "Pause airflow"} aria-pressed={paused} onClick={pause}>
-          <svg viewBox="0 0 14 14" aria-hidden="true"><path d={paused ? "M3 0L14 7 3 14Z" : "M2 1H5V13H2ZM9 1H12V13H9Z"} /></svg>
-        </button>
-      )}
+      </div>
+      <p className={styles.disclaimer}>{model}</p>
     </div>
   )
 }
 
-export default function AirflowStage({ p, width, height, speed, build, reduced, select }: Props) {
-  const [paused, setPaused] = useState(false)
-  if (reduced && p >= 95) return null
-  const compact = width <= 768 && height >= width * .8
-  const scale = Math.max(.01, Math.min(width / (compact ? 1115 : 1260), height / 650))
-  const blend = ease(p, 25, 32)
-  const cut = ease(p, 55, 63) * (1 - ease(p, 85, 91))
-  const detail = ease(p, 68, 70) * (1 - ease(p, 85, 87))
-  const cy = height * ((compact ? .56 : .575) - cut * .08 - .024 * (1 - blend))
-  const seam = 53 + 752 * blend
-  const edge = 1195 - 1140 * cut
-  const span = width / scale
-  const wipe = blend > 0 && blend < 1
-  const view = [640 - span / 2, 403 - cy / scale, span, height / scale]
-  const stageName = p < 25 ? "Tipo 01 with an S-duct hood vent, carbon front splitter endplates and recessed LED projectors" : cut > .5 ? "Tipo 01 Venturi throat and diffuser cutaway" : "Airflow over the Tipo 01 side profile"
+function Detail({ cutaway }: { cutaway: boolean }) {
+  const plate = cutaway ? plates[2] : gallery[0]
+  return (
+    <figure className={styles.detail}>
+      <div className={styles.crop}><img key={plate.src} src={plate.src} alt={plate.alt} width={cutaway ? 1152 : 1280}
+        height={cutaway ? 864 : 720} loading="lazy" /></div>
+      <figcaption>
+        {cutaway ? <span className="eyebrow">{airflow.caption}</span> :
+          <><strong>{flow.quarter}</strong> {flow.features}</>}
+      </figcaption>
+    </figure>
+  )
+}
 
+function Drawing({ build, speed }: Pick<Props, "build" | "speed">) {
+  const [paused, setPaused] = useState(false)
+  const [position, setPosition] = useState(100)
+  const frame = useRef(0)
+  const slider = useRange(value => {
+    cancelAnimationFrame(frame.current)
+    setPosition(value)
+  })
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+
+  function select(target: number) {
+    cancelAnimationFrame(frame.current)
+    if (target === position || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPosition(target)
+      return
+    }
+    const start = performance.now()
+    const duration = 260 + Math.abs(position - target) * 3
+    function tick(now: number) {
+      const t = Math.min(1, Math.max(0, (now - start) / duration))
+      setPosition(t === 1 ? target : position + (target - position) * t * t * (3 - 2 * t))
+      if (t < 1) frame.current = requestAnimationFrame(tick)
+    }
+    frame.current = requestAnimationFrame(tick)
+  }
+
+  const mode = position === 0 ? 2 : position === 100 ? 0 : 1
   return (
     <>
-      <svg id="scene" viewBox={view.join(" ")} role="img" aria-hidden={detail === 1} aria-label={stageName} data-paused={paused} style={{ "--duration": 4.5 / (.53 + speed / 80) + "s", opacity: 1 - detail } as CSSProperties}>
-        <defs>
-          <DrawingDefinitions />
-          {p >= 18 && <image id="lateral" href={profile} width="1280" height="720" clipPath="url(#skin)" />}
-          <clipPath id="photoClip"><rect x="-800" y="-500" width={800 + edge} height="1800" /></clipPath>
-          <clipPath id="draftClip"><rect x={edge} y="-500" width="3000" height="1800" /></clipPath>
-          {["incoming", "outgoing"].map((id, i) => (
-            <g key={id}>
-              <linearGradient id={id + "Edge"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={seam - 38} y2={seam + 38}>
-                <stop stopColor={i ? "black" : "white"} /><stop offset="1" stopColor={i ? "white" : "black"} />
-              </linearGradient>
-              <mask id={id} maskUnits="userSpaceOnUse" x="-1000" y="-500" width="3300" height="1900">
-                <rect x="-1000" y="-500" width="3300" height="1900" fill={`url(#${id}Edge)`} />
-              </mask>
-            </g>
+      <div className={styles.toolbar}>
+        <div className={styles.modes} role="group" aria-label={flow.views}>
+          {modes.map((name, index) => (
+            <button key={name} aria-pressed={mode === index} onClick={() => select(100 - index * 50)}>{name}</button>
           ))}
-        </defs>
-        {blend < 1 && <g mask={wipe ? "url(#outgoing)" : undefined}><Approach p={p} speed={speed} build={build} /></g>}
-        {blend > 0 && detail < 1 && (
-          <g mask={wipe ? "url(#incoming)" : undefined}>
-            <g opacity={1 - ease(p, 94, 98)}>
-              <g opacity={blend * (1 - cut * .82)}><Ground /></g>
-              <g clipPath="url(#photoClip)"><use href="#lateral" /></g>
-              {cut > 0 && <g clipPath="url(#draftClip)"><Cutaway /></g>}
-            </g>
-            <Streamlines p={p} span={span} cut={cut} build={build} speed={speed} />
-            <Labels exterior={ease(p, 34, 40) * (1 - ease(p, 54, 57))} interior={ease(cut, .25, .77)} />
-          </g>
-        )}
-      </svg>
-      {((p >= 52 && p < 70) || (p >= 85 && p < 90)) && (
-        <figure className="inset" style={{ opacity: ease(p, 54, 58) * (1 - detail) * (1 - ease(p, 88, 90)) }}>
-          <img src={plates[2].src} decoding="sync" alt="Tipo 01 carbon diffuser and titanium exhaust" />
-          <figcaption>Rear diffuser <span>Plate 02</span></figcaption>
-        </figure>
-      )}
-      {p >= 64 && p < 89 && plates.map((plate, i) =>
-        Math.abs(p - (72 + i * 3.75)) <= 8 && i !== 2 && !reduced && (
-          <img className="plate-cache" key={plate.src} src={plate.src} alt="" loading="lazy" decoding="async" />
-        )
-      )}
-      {p >= 69 && p < 87 && <Assembly p={p} select={select} />}
-      <StageControls p={p} reduced={reduced} select={select} paused={paused} pause={() => setPaused(value => !value)} />
+        </div>
+        <div className={styles.legend} style={{ visibility: position ? "visible" : "hidden" }}>
+          <span>{airflow.primary}</span><span>{airflow.velocity}</span>
+          <button className={`round ${styles.pause}`} aria-label={paused ? flow.play : flow.pause}
+            onClick={() => setPaused(!paused)}>
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path d={paused ? "M3 1L15 8 3 15Z" : "M3 1H6V15H3ZM10 1H13V15H10Z"} />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div className={styles.drawing} style={{ "--position": position + "%" } as CSSProperties}>
+        <Tunnel build={build} speed={speed} paused={paused} cut={1 - position / 100} />
+        <input className={styles.drag} aria-label={flow.slider} type="range" min="0" max="100" step=".1"
+          value={position} aria-valuetext={mode === 1 ? Math.round(position) + "% " + flow.exterior : modes[mode]}
+          {...slider}
+          onPointerDownCapture={() => cancelAnimationFrame(frame.current)}
+          onKeyDown={event => {
+            if (!event.key.startsWith("Arrow")) return
+            event.preventDefault()
+            cancelAnimationFrame(frame.current)
+            const by = event.key === "ArrowRight" || event.key === "ArrowUp" ? 1 : -1
+            setPosition(Math.max(0, Math.min(100, Math.round(position) + by)))
+          }} />
+        {mode === 1 && <span aria-hidden="true" className={styles.line} />}
+        <span className={`round ${styles.knob}`} aria-hidden="true">
+          <svg viewBox="0 0 26 16" width="26" height="16" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M8 3L3 8L8 13M18 3L23 8L18 13M3 8H23"/>
+          </svg>
+        </span>
+      </div>
+      <Detail cutaway={position < 100} />
+      <noscript>
+        <details className={styles.static}>
+          <summary>{airflow.cutaway}</summary>
+          <Tunnel build={build} speed={speed} paused cut={1} />
+          <Detail cutaway />
+        </details>
+      </noscript>
     </>
+  )
+}
+
+export default function AirflowStage(props: Props) {
+  return (
+    <section id="airflow" className={styles.section} aria-labelledby="flow-heading">
+      <div className={`${styles.header} align-in`}>
+        <div>
+          <p className={`eyebrow ${styles.label}`}><span>{flow.chapter}</span><span>/</span>{nav[1].label}</p>
+          <h2 id="flow-heading" className="display">{airflow.title}</h2>
+          <p className={styles.description}>{airflow.description}</p>
+        </div>
+        <Telemetry {...props} />
+      </div>
+      <Drawing build={props.build} speed={props.speed} />
+    </section>
   )
 }
