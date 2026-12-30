@@ -1,0 +1,93 @@
+html:has(.menu[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.open, .close {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+}
+
+.open svg { width: 42px }
+
+.close { margin-right: -13px }
+.close:focus-visible { outline-offset: -8px }
+
+.close svg {
+  width: 22px;
+  fill: none;
+  stroke: var(--travertino);
+  stroke-width: 1.4;
+}
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding:
+    env(safe-area-inset-top)
+    max(16px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  border: 0;
+  background: var(--nero);
+  color: var(--travertino);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.menu[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.menu::backdrop { background: var(--nero) }
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+.wordmark { font-size: .9375rem }
+
+.nav {
+  --top: clamp(64px, 15svh, 132px);
+  --numeral: clamp(2.5rem, 7.5svh, 4rem);
+  --ordinal: 1.125rem;
+
+  position: relative;
+  align-self: center;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.gate {
+  width: 100%;
+  margin-block: var(--top);
+  pointer-events: none;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+}
+
+.foot {
+  display: flex;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] .nav { animation: cut .26s cubic-bezier(.2, .9, .25, 1) }
+}
+
+@keyframes cut {
+  from { clip-path: inset(50% -16px) }
+  to { clip-path: inset(0 -16px) }
+}

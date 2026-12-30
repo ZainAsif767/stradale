@@ -1,0 +1,34 @@
+.dial {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.face {
+  fill: var(--nero);
+  stroke: color-mix(in srgb, var(--titanio) 34%, var(--nero));
+  stroke-width: 1.1;
+}
+
+.marks text {
+  fill: var(--travertino);
+  font: 500 16px/1 var(--font-mono);
+  letter-spacing: -.04em;
+  text-anchor: middle;
+}
+
+.minor, .major, .arc { fill: none; stroke: var(--travertino) }
+.minor { stroke-width: 1.1; opacity: .72 }
+.major { stroke-width: 2.3 }
+.red { stroke: var(--rosso); opacity: 1 }
+.arc { stroke: var(--rosso); stroke-width: 2.6 }
+
+.needle { transform-origin: 100px 100px }
+.needle path { fill: var(--travertino) }
+
+.hub {
+  fill: var(--grafite);
+  stroke: color-mix(in srgb, var(--titanio) 30%, var(--nero));
+  stroke-width: 1;
+}

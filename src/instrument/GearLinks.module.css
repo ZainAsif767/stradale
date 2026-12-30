@@ -1,0 +1,49 @@
+.links {
+  display: grid;
+  grid-template: 1fr 1fr / repeat(4, 1fr);
+}
+
+.links li { display: grid }
+
+.links a {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  color: var(--titanio);
+  text-align: center;
+  transition: color var(--d-touch) linear;
+}
+
+.links [data-forward] a { align-content: start }
+
+.numeral {
+  font: 400 var(--numeral, 1.625rem) / 1 var(--font-display);
+  font-variant-numeric: lining-nums;
+}
+
+.ordinal {
+  margin-top: .3em;
+  font: italic 400 var(--ordinal, .9375rem) / 1.15 var(--font-display);
+}
+
+.label {
+  margin-top: .35em;
+  font: 400 var(--t-mark) / 1.35 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.links a[aria-current] { color: var(--travertino) }
+
+.links a[aria-current] .numeral {
+  text-decoration: underline;
+  text-decoration-color: var(--rosso);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+}
+
+@media (hover: hover) {
+  .links a:hover { color: var(--travertino) }
+}
+
+.links a:focus-visible { outline-offset: -2px }

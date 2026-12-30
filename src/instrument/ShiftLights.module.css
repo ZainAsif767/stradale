@@ -1,0 +1,64 @@
+.lights {
+  position: fixed;
+  z-index: calc(var(--z-cut) + 1);
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding:
+    calc(6px + env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    22px
+    max(16px, env(safe-area-inset-left));
+  background: linear-gradient(
+    var(--nero) calc(100% - 20px),
+    color-mix(in srgb, var(--nero) 72%, transparent) calc(100% - 12px),
+    color-mix(in srgb, var(--nero) 22%, transparent) calc(100% - 4px),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.row {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+}
+
+.row i {
+  height: 4px;
+  background: color-mix(in srgb, var(--travertino) 18%, var(--nero));
+}
+
+.row i[data-lit] { background: var(--travertino) }
+.row .hot { background: color-mix(in srgb, var(--rosso) 34%, var(--nero)) }
+.row .hot[data-lit] { background: var(--rosso) }
+
+.gear {
+  overflow: hidden;
+  width: 1ch;
+  color: var(--travertino);
+  font: 500 13px/1 var(--font-mono);
+}
+
+@media (min-width: 1024px) {
+  .lights { display: none }
+}
+
+/* No chapters, no revs: the 404 page. */
+body:not(:has([data-gear])) .lights { display: none }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lights[data-limit] .row { animation: limit .36s steps(1) 4 }
+  .gear { animation: roll .19s cubic-bezier(.2, .8, .3, 1) }
+}
+
+@keyframes limit {
+  50% { opacity: .15 }
+}
+
+@keyframes roll {
+  from { clip-path: inset(100% 0 0); transform: translateY(-100%) }
+}

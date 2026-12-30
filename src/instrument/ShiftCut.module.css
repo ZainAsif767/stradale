@@ -1,0 +1,9 @@
+/* Below the instruments: the page goes black, the dial stays lit. */
+.cut {
+  position: fixed;
+  z-index: var(--z-cut);
+  inset: 0;
+  background: var(--nero);
+  opacity: 0;
+  pointer-events: none;
+}
