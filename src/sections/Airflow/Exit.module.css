@@ -1,0 +1,69 @@
+.exit {
+  position: relative;
+  padding: 12svh 0 18svh;
+}
+
+.photo {
+  height: 118vw;
+  max-height: 86svh;
+  margin-left: 8vw;
+  mask:
+    linear-gradient(90deg, transparent, #000 34%),
+    linear-gradient(transparent, #000 26%);
+  mask-composite: intersect;
+}
+
+.plate {
+  --subject: 0.5;
+}
+
+/* The one place with colour: the pipes, unmuted, inside the grey photograph. */
+.heat {
+  position: absolute;
+  inset: 0;
+  opacity: var(--heat, 1);
+  mask: radial-gradient(19% 20% at 63.5% 63.5%, #000 55%, transparent 100%);
+}
+
+.heat img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: brightness(1.02) contrast(1.12) saturate(1.2);
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--t-title) * -0.6);
+  padding-inline: var(--gutter);
+}
+
+.statement {
+  max-width: 4.3em;
+}
+
+.line {
+  max-width: 34rem;
+  margin-top: var(--s-4);
+}
+
+@media (min-aspect-ratio: 5/4) {
+  .exit {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+    padding: 18svh 0 22svh;
+  }
+
+  .photo {
+    grid-area: 1 / 5 / 2 / 13;
+    height: 112svh;
+    max-height: 72vw;
+  }
+
+  .words {
+    grid-area: 1 / 1 / 2 / 9;
+    margin: 0 0 16svh;
+    padding-right: 0;
+  }}
