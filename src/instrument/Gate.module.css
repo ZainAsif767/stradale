@@ -1,0 +1,30 @@
+.gate { display: block; overflow: visible }
+
+.edge, .slot {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.slot { stroke: var(--nero) }
+
+/* Milled edge: the far wall of each slot catches the light. */
+.dim { stop-color: color-mix(in srgb, var(--titanio) 42%, var(--nero)) }
+.bright { stop-color: var(--titanio) }
+
+.high { stop-color: var(--travertino) }
+.mid { stop-color: var(--titanio) }
+.low { stop-color: color-mix(in srgb, var(--titanio) 34%, var(--nero)) }
+
+.shadow { fill: var(--nero); opacity: .8 }
+
+.knurl {
+  fill: none;
+  stroke: var(--nero);
+  opacity: .5;
+}
+
+.cap {
+  stroke: color-mix(in srgb, var(--nero) 45%, transparent);
+  stroke-width: .6;
+}

@@ -1,0 +1,24 @@
+/* The car starts 36% down the photograph. The dark above it slides under the marks. */
+.look {
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: calc(var(--s-4) - 20.25%);
+  margin-bottom: -7%;
+  mask: linear-gradient(transparent 12%, #000 40%, #000 76%, transparent 97%);
+  pointer-events: none;
+}
+
+.look .plate {
+  --key: 0.62;
+  --room: 0.4;
+}
+
+/* Nose and tail reach the edges of a narrow screen. */
+@media (max-aspect-ratio: 1/1) {
+  .look {
+    width: 116%;
+    margin: calc(var(--s-4) - 23.5%) 0 -6% -8%;
+  }
+}

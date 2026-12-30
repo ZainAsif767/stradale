@@ -1,0 +1,30 @@
+/* --lit 0: letters in the dark. 0..1: a band of light crosses them. 1: lit, and resting at stone white. */
+.face {
+  --at: calc(var(--lit) * 150% - 20%);
+  display: inline-block;
+  padding: 0.14em 0.08em 0.2em;
+  margin: -0.14em -0.08em -0.2em;
+  color: var(--travertino);
+  background: linear-gradient(
+    102deg,
+    var(--travertino) calc(var(--at) - 34%),
+    #fff calc(var(--at) - 6%),
+    #fff calc(var(--at) - 3%),
+    var(--titanio) calc(var(--at) + 1%),
+    var(--ferro) calc(var(--at) + 13%)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.italic {
+  font-style: italic;
+}
+
+@media (forced-colors: active) {
+  .face {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

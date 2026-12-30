@@ -1,0 +1,178 @@
+.plate {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  background: var(--nero);
+}
+
+/* Photo space. Everything inside is measured in % of the photograph, whatever the plate's shape. */
+.frame {
+  --w: min(max(100cqw, 100cqh * var(--ratio)), max(100cqw, 100cqw / var(--subject, var(--subject0))));
+  --h: calc(var(--w) / var(--ratio));
+  --px: var(--fx, var(--fx0));
+  --py: var(--fy, var(--fy0));
+  --slack: max(0px, 100cqh - var(--h));
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: clamp(min(0px, 100cqw - var(--w)), 100cqw * var(--ax, var(--ax0, 0.5)) - var(--w) * var(--px), 0px);
+  top: calc(
+    clamp(min(0px, 100cqh - var(--h)), 100cqh * var(--ay, var(--ay0, 0.5)) - var(--h) * var(--py), 0px) +
+      var(--slack) * var(--band, 0.42)
+  );
+  transform: scale(var(--push, 1));
+  transform-origin: calc(var(--px) * 100%) calc(var(--py) * 100%);
+}
+
+.plate[data-fit="cover"] .frame {
+  --w: max(100cqw, 100cqh * var(--ratio));
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  user-select: none;
+}
+
+.room,
+.key,
+.blade,
+.falloff,
+.edges {
+  position: absolute;
+  inset: 0;
+}
+
+/* The room: what is left when one lamp is on the car. */
+.room {
+  opacity: var(--room, 1);
+}
+
+[data-grade="night"] .room .photo {
+  filter: grayscale(0.5) brightness(var(--room-gain)) contrast(1.35);
+}
+
+[data-grade="dusk"] .room .photo {
+  filter: grayscale(0.4) brightness(calc(var(--room-gain) * 1.7)) contrast(1.15);
+}
+
+.falloff {
+  background: radial-gradient(
+    var(--sx) var(--sy) at calc(var(--fx0) * 100%) calc(var(--fy0) * 100%),
+    rgb(10 10 11 / 0) 0%,
+    rgb(10 10 11 / 0.16) 35%,
+    rgb(10 10 11 / 0.52) 65%,
+    rgb(10 10 11 / 0.8) 100%
+  );
+}
+
+[data-grade="dusk"] .falloff {
+  opacity: 0.6;
+}
+
+/* The key light, cut to the bodywork. */
+.key {
+  opacity: var(--key, 1);
+  mask: var(--window) center / 100% 100% no-repeat;
+}
+
+[data-grade="night"] .key .photo {
+  filter: grayscale(0.3) brightness(var(--key-gain)) contrast(var(--bite));
+}
+
+[data-grade="dusk"] .key .photo {
+  filter: grayscale(0.2) contrast(1.15);
+}
+
+/* A slit of light crossing the car. Slit and image move in opposition, so only transforms change. */
+.blade {
+  mask: var(--window) center / 100% 100% no-repeat;
+}
+
+.slit {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 40%;
+  overflow: clip;
+  mask: linear-gradient(105deg, transparent 22%, #000 48%, #000 54%, transparent 78%);
+  transform: translate3d(calc(var(--blade, 0) * 350% - 100%), 0, 0);
+}
+
+.slit .photo {
+  width: 250%;
+  transform: translate3d(calc(40% - var(--blade, 0) * 140%), 0, 0);
+  filter: grayscale(0.2) brightness(1.7) contrast(1.25);
+}
+
+.torch {
+  --d: var(--torch-size, clamp(13rem, 38cqw, 44rem));
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--d);
+  height: var(--d);
+  overflow: clip;
+  border-radius: 50%;
+  mask: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.96) 30%, rgb(0 0 0 / 0.62) 58%, rgb(0 0 0 / 0.2) 82%, transparent 100%);
+  transform: translate3d(calc(var(--tx) - var(--d) / 2), calc(var(--ty) - var(--d) / 2), 0);
+  --tx: calc(var(--rx) * var(--w));
+  --ty: calc(var(--ry) * var(--h));
+}
+
+.torch .photo {
+  width: var(--w);
+  height: var(--h);
+  transform: translate3d(calc(var(--d) / 2 - var(--tx)), calc(var(--d) / 2 - var(--ty)), 0);
+  filter: brightness(1.28) contrast(1.08) saturate(1.08);
+}
+
+/* With a torch in the reader's hand the room lamp goes down, and colour lives only in the pool. */
+.frame:has(> .torch) .key {
+  opacity: var(--key, 0.17);
+}
+
+.frame:has(> .torch) .key .photo {
+  filter: grayscale(0.85) brightness(var(--key-gain)) contrast(1.2);
+}
+
+.frame:has(> .torch) .room .photo {
+  filter: grayscale(0.85) brightness(var(--room-gain)) contrast(1.35);
+}
+
+/* Where the photograph ends before the plate does, it ends in darkness. */
+.edges {
+  --reach: calc((100cqh - var(--h)) * 99);
+  inset: -1px;
+  background:
+    linear-gradient(180deg, var(--nero), rgb(10 10 11 / 0.72) 35%, rgb(10 10 11 / 0)) top / 100% clamp(0px, var(--reach), 38%) no-repeat,
+    linear-gradient(0deg, var(--nero), rgb(10 10 11 / 0.72) 35%, rgb(10 10 11 / 0)) bottom / 100% clamp(0px, var(--reach), 26%) no-repeat;
+  pointer-events: none;
+}
+
+.lens {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(75% 85% at 50% 50%, transparent 55%, rgb(10 10 11 / 0.55) 100%);
+  pointer-events: none;
+}
+
+.lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--grain) 0 0 / var(--grain-size);
+  mix-blend-mode: overlay;
+  opacity: 0.15;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}

@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next"
-import { site } from "@/components/site"
+import { site } from "@/content"
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: `${site.origin}/sitemap.xml`
+    sitemap: `${site.origin}/sitemap.xml`,
   }
 }

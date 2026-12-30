@@ -1,0 +1,442 @@
+.engine {
+  position: relative;
+  background: var(--nero);
+  overflow: clip;
+}
+
+.bay {
+  position: relative;
+}
+
+.head {
+  position: relative;
+  z-index: 2;
+  padding-top: calc(var(--header-h) + var(--s-3));
+  pointer-events: none;
+}
+
+.label {
+  padding-inline: var(--gutter);
+}
+
+.statement {
+  /* The word is 3.1em wide, so it runs from gutter to gutter at every size. */
+  --t-statement: calc((100vw - 2 * var(--gutter)) / 3.13);
+  margin: calc(0.03em + 0.5rem) 0 -0.2em;
+  padding-inline: calc(var(--gutter) - 0.02em);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+}
+
+/* The plate always has the photograph's own shape, so its overlay and the photo share coordinates. */
+.photo {
+  position: relative;
+  height: 65.25vw;
+  overflow: clip;
+}
+
+.plate {
+  --torch-size: 60cqw;
+  width: 116vw;
+  height: 65.25vw;
+  margin-left: -8vw;
+  touch-action: pan-y;
+}
+
+.melt {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--nero), rgb(10 10 11 / 0.7) 9%, rgb(10 10 11 / 0) 26%),
+    linear-gradient(0deg, var(--nero) 1%, rgb(10 10 11 / 0.82) 7%, rgb(10 10 11 / 0.4) 15%, rgb(10 10 11 / 0) 27%);
+  pointer-events: none;
+}
+
+.words {
+  padding-inline: var(--gutter);
+}
+
+.line {
+  padding-top: 1.5rem;
+}
+
+.pin,
+.item {
+  --tone: var(--travertino);
+}
+
+.pin[data-spot="foil"],
+.item[data-spot="foil"] {
+  --tone: var(--oro);
+}
+
+.pin[data-spot="headers"],
+.item[data-spot="headers"] {
+  --tone: var(--blu);
+}
+
+.mark {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+}
+
+.mark:disabled {
+  cursor: default;
+}
+
+.mark::before,
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1.5px solid var(--travertino);
+  border-radius: 50%;
+  transition: transform var(--d-needle) var(--ease-needle);
+}
+
+.mark::before {
+  background: rgb(10 10 11 / 0.35);
+}
+
+.mark::after {
+  inset: 18.5px;
+  background: var(--travertino);
+}
+
+.pin[data-found] .mark::before,
+.bay:not([data-live]) .mark::before {
+  transform: scale(0);
+}
+
+/* Waiting to be found: a slow ring, like a lamp seen through the dark. */
+.bay[data-crossed] .pin:not([data-found]) .mark::before {
+  animation: wait 2.4s var(--ease-light) infinite;
+}
+
+@keyframes wait {
+  0% {
+    box-shadow: 0 0 0 0 rgb(236 231 219 / 0.5);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(236 231 219 / 0);
+  }
+}
+
+.cue {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  isolation: isolate;
+  font: 500 var(--t-note) / 1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--travertino);
+  visibility: hidden;
+  clip-path: inset(-2rem 100% -2rem -2rem);
+  transition: clip-path 500ms var(--ease-light), visibility 0s 500ms;
+  pointer-events: none;
+}
+
+.bay[data-inside]:not([data-taken], [data-ending]) .cue {
+  visibility: visible;
+  clip-path: inset(-2rem);
+  transition-delay: 0s;
+}
+
+.finger {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mouse {
+    display: none;
+  }
+
+  .finger {
+    display: inline;
+  }
+}
+
+/* Travels with the words, so they stay readable when the torch is right on top of them. */
+.cue::before,
+.note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.75rem -1.25rem;
+  background: var(--ombra-2);
+  filter: blur(1rem);
+}
+
+.hair,
+.note {
+  display: none;
+}
+
+.list {
+  --step: 8px;
+  position: relative;
+  margin: 2.5rem var(--gutter) 0;
+  padding-left: 2.75rem;
+  background:
+    repeating-linear-gradient(180deg, var(--ferro) 0 1px, transparent 1px var(--step)) left top / 8px 100% no-repeat;
+}
+
+.item {
+  --tone: var(--travertino);
+  position: relative;
+  padding-bottom: 2.5rem;
+}
+
+.item:last-child {
+  padding-bottom: 0.5rem;
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  left: -2.75rem;
+  top: 0.5rem;
+  width: 1.75rem;
+  height: 1px;
+  background: var(--tone);
+  transform-origin: left;
+  transition: transform var(--d-needle) var(--ease-needle);
+}
+
+.item h3 {
+  color: var(--travertino);
+  transition: color var(--d-light) var(--ease-light);
+}
+
+.item p {
+  margin-top: 0.35rem;
+}
+
+.bay[data-live] .item:not([data-found])::before {
+  transform: scaleX(0.28);
+}
+
+.bay[data-live] .item:not([data-found]) h3 {
+  color: var(--titanio);
+}
+
+/* media.passing in lib/media.ts. The photograph holds the screen and the notes go by underneath it. */
+@media (max-width: 1023.98px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .photo {
+    --tall: 62svh;
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    height: var(--tall);
+    overflow: visible;
+    overflow-x: clip;
+    background: var(--nero);
+  }
+
+  .photo::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 3.5rem;
+    background: linear-gradient(180deg, var(--nero), rgb(10 10 11 / 0));
+    pointer-events: none;
+  }
+
+  .plate {
+    --torch-size: clamp(13rem, 38cqw, 44rem);
+    width: max(100vw, var(--tall) * 16 / 9);
+    height: var(--tall);
+    margin-left: 0;
+  }
+
+  .line {
+    min-height: 34svh;
+  }
+
+  .list {
+    margin-top: 0;
+  }
+
+  .item {
+    min-height: 46svh;
+  }
+
+  .item:last-child {
+    min-height: 50svh;
+  }
+}
+
+@media (min-width: 640px) {
+  .list {
+    max-width: 34rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .photo {
+    height: 56.25vw;
+  }
+
+  .plate {
+    --torch-size: clamp(13rem, 38cqw, 44rem);
+    width: 100%;
+    height: 100%;
+    margin-left: 0;
+  }
+
+  /* A dark bed on the right for the number that rises there; the blued pipes on the left stay lit beside it. */
+  .melt {
+    background:
+      linear-gradient(180deg, var(--nero), rgb(10 10 11 / 0.7) 9%, rgb(10 10 11 / 0) 26%),
+      linear-gradient(0deg, var(--nero) 1%, rgb(10 10 11 / 0.86) 5%, rgb(10 10 11 / 0.4) 12%, rgb(10 10 11 / 0) 24%),
+      radial-gradient(52% 52% at 62% 104%, rgb(10 10 11 / 0.96) 30%, rgb(10 10 11 / 0.72) 56%, rgb(10 10 11 / 0.3) 80%, rgb(10 10 11 / 0));
+  }
+
+  .statement {
+    margin-block: 0.03em -0.26em;
+  }
+
+  .words {
+    padding: 0;
+  }
+
+  .line {
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    top: calc(56.25vw * 0.19);
+    padding: 0;
+    pointer-events: none;
+    --t-line: clamp(1.25rem, 1.95vw, 2.25rem);
+  }
+
+  /* The notes on the photograph carry the text here; the list stays for screen readers. */
+  .list {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hair,
+  .note {
+    position: absolute;
+    display: block;
+  }
+
+  .note,
+  .line {
+    isolation: isolate;
+  }
+
+  .hair {
+    --from: inset(0 0 0 100%);
+    z-index: 1;
+    background: var(--tone);
+    transition: clip-path var(--d-needle) var(--ease-light);
+  }
+
+  .note {
+    width: 13rem;
+    transition: clip-path 700ms 260ms var(--ease-light);
+  }
+
+  .line::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.75rem -1.25rem;
+    background: var(--ombra-2);
+    filter: blur(1rem);
+  }
+
+  .note :global(.t-mark) {
+    color: var(--travertino);
+  }
+
+  .note :global(.t-note) {
+    margin-top: 0.3rem;
+    color: var(--travertino);
+  }
+
+  .bay[data-live] .pin:not([data-found]) .hair {
+    clip-path: var(--from);
+  }
+
+  .bay[data-live] .pin:not([data-found]) .note {
+    clip-path: inset(-3rem 100% -3rem -3rem);
+    visibility: hidden;
+  }
+
+  .pin[data-spot="stacks"] .hair {
+    top: var(--y);
+    left: calc(var(--gutter) + 9.5rem);
+    right: calc(100% - var(--x) + 8px);
+    height: 1px;
+  }
+
+  .pin[data-spot="stacks"] .note {
+    top: calc(var(--y) - 0.55rem);
+    left: var(--gutter);
+  }
+
+  .pin[data-spot="foil"] .hair {
+    --from: inset(100% 0 0 0);
+    left: var(--x);
+    top: 31%;
+    bottom: calc(100% - var(--y) + 8px);
+    width: 1px;
+  }
+
+  .pin[data-spot="foil"] .note {
+    bottom: 70%;
+    right: max(14%, var(--tach-zone) + 0.5rem);
+    width: clamp(9.25rem, 12.4vw, 11rem);
+  }
+
+  .pin[data-spot="headers"] {
+    --sill: 7%;
+  }
+
+  .pin[data-spot="headers"] .hair {
+    top: calc(var(--y) + 8px);
+    left: calc(var(--gutter) + 6rem);
+    right: calc(100% - var(--x));
+    bottom: var(--sill);
+    border: solid var(--tone);
+    border-width: 0 1px 1px 0;
+    background: none;
+    --from: inset(0 0 100% 100%);
+  }
+
+  .pin[data-spot="headers"] .note {
+    left: var(--gutter);
+    top: calc(100% - var(--sill) - 0.55rem);
+    /* Stops short of the number that rises beside it. */
+    width: calc(21.5vw - var(--gutter));
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  /* The sentence takes two lines here. */
+  .pin[data-spot="headers"] {
+    --sill: 11%;
+  }
+}

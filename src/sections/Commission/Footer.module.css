@@ -1,0 +1,28 @@
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-3);
+  align-items: center;
+  margin-top: var(--s-6);
+  padding: 0 var(--gutter) calc(var(--s-4) + env(safe-area-inset-bottom));
+}
+
+.wordmark {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 1023.98px) {
+  .footer > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Ends where the plate above it ends, left of the tachometer. */
+  .footer {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    column-gap: var(--s-5);
+    padding-right: calc(var(--gutter) + var(--tach-zone));
+  }
+}

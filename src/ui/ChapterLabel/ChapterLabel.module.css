@@ -1,0 +1,32 @@
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  color: var(--travertino);
+}
+
+.numeral {
+  font: 400 1.75rem / 1 var(--font-display);
+  /* At its own size the cut drops its hairlines on a dark ground. */
+  font-variation-settings: "opsz" 14;
+}
+
+.lever {
+  align-self: center;
+  width: 1.75rem;
+  height: 1px;
+  background: var(--titanio);
+}
+
+.ordinal {
+  font: italic 400 1.75rem / 1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.caption {
+  margin-left: 0.35rem;
+  font: 400 var(--t-mark) / 1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--titanio);
+}

@@ -1,0 +1,94 @@
+.rule {
+  --tick: var(--ferro);
+  --step: 8px;
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border: 0;
+  overflow: clip;
+}
+
+.rule,
+.rule::after {
+  background:
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px calc(var(--step) * 5)) top left / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px var(--step)) top left / 100% 6px no-repeat;
+}
+
+.rule::before,
+.rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rule::after {
+  --tick: var(--titanio);
+  opacity: 0;
+}
+
+.rule[data-lit]::after {
+  opacity: 0.62;
+}
+
+/* The needle head: a short bright run of ticks just behind the leading edge. */
+.rule::before {
+  z-index: 1;
+  background: var(--travertino);
+  mask:
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px calc(var(--step) * 5)) top left / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, #000 0 1px, transparent 1px var(--step)) top left / 100% 6px no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+
+.rule[data-redline]::before {
+  background: var(--rosso);
+  clip-path: inset(0 0 0 90%);
+}
+
+.rule[data-sweep="dark"]::after {
+  clip-path: inset(0 100% 0 0);
+}
+
+.rule[data-sweep="dark"][data-redline]::before {
+  clip-path: inset(0 0 0 100%);
+}
+
+.rule[data-sweep="run"]::after {
+  animation: light var(--d-light) var(--ease-light) both;
+}
+
+.rule[data-sweep="run"]:not([data-redline])::before {
+  animation: head var(--d-light) var(--ease-light) both;
+}
+
+.rule[data-sweep="run"][data-redline]::before {
+  animation: red 260ms calc(var(--d-light) * 0.62) linear both;
+}
+
+@keyframes light {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes head {
+  from {
+    clip-path: inset(0 100% 0 -12%);
+  }
+  to {
+    clip-path: inset(0 -12% 0 100%);
+  }
+}
+
+@keyframes red {
+  from {
+    clip-path: inset(0 10% 0 90%);
+  }
+  to {
+    clip-path: inset(0 0 0 90%);
+  }
+}

@@ -1,0 +1,78 @@
+.power {
+  position: relative;
+  z-index: 3;
+  margin-top: var(--s-5);
+  padding: 0 var(--gutter) var(--s-6);
+}
+
+.number {
+  --t-statement: 47vw;
+  display: flex;
+  align-items: flex-start;
+}
+
+.unit {
+  margin: 0.35rem 0 0 0.75rem;
+  font: 400 1.75rem / 1 var(--font-display);
+  color: var(--travertino);
+}
+
+.unit span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+}
+
+.rule {
+  margin-top: var(--s-4);
+}
+
+.rest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+.rest b {
+  margin-right: 0.35em;
+  font-weight: 400;
+  color: var(--travertino);
+}
+
+/* media.passing in lib/media.ts: only there does the number rise over the held photograph. */
+@media (max-width: 1023.98px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .power {
+    margin-top: -9vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .power {
+    width: fit-content;
+    margin-top: -14.5vw;
+    margin-left: auto;
+    /* Everything here stands left of the tachometer. */
+    padding: 0 calc(var(--tach-zone) + 1.5rem) var(--s-6) 0;
+  }
+
+  .number {
+    --t-statement: 31.5vw;
+  }
+
+  .unit {
+    margin: 0.6vw 0 0 1.5vw;
+    font-size: 3.4vw;
+  }
+
+  .unit span {
+    margin-top: 0.75rem;
+    font-size: var(--t-mark);
+    letter-spacing: 0.14em;
+  }
+
+  .rest {
+    gap: 3rem;
+  }
+}

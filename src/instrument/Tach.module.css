@@ -1,0 +1,39 @@
+.tach {
+  position: fixed;
+  z-index: calc(var(--z-cut) + 1);
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: none;
+  width: 148px;
+  pointer-events: none;
+  transition: opacity var(--d-needle) var(--ease-needle);
+}
+
+@media (min-width: 1024px) {
+  body:has([data-gear]) .tach { display: block }
+}
+
+/* A section that lights another dial asks this one to step back. */
+html[data-tach="quiet"] .tach {
+  opacity: .22;
+  transition: opacity .4s linear;
+}
+
+/* Dash lighting: dim when the car is still, full when the revs move. */
+.tach svg > g:first-of-type {
+  opacity: .62;
+  transition: opacity .9s linear;
+}
+
+.tach[data-live] svg > g:first-of-type {
+  opacity: 1;
+  transition-duration: .12s;
+}
+
+html[data-tach="quiet"] .tach svg > g:first-of-type { opacity: 1 }
+
+.window text {
+  fill: var(--travertino);
+  font: 500 25px/1 var(--font-mono);
+  text-anchor: middle;
+}

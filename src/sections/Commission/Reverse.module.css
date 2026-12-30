@@ -1,0 +1,84 @@
+.reverse {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3rem;
+  white-space: nowrap;
+}
+
+.label {
+  font: 400 var(--t-mark) / 1.5 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--titanio);
+}
+
+.gear {
+  font: 400 1.75rem / 1 var(--font-display);
+}
+
+.reverse svg {
+  overflow: visible;
+}
+
+.edge,
+.slot {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.edge {
+  stroke: color-mix(in srgb, var(--titanio) 70%, var(--nero));
+  stroke-width: 12;
+}
+
+.slot {
+  stroke: var(--nero);
+  stroke-width: 10;
+}
+
+.knob {
+  fill: var(--titanio);
+}
+
+.cap {
+  fill: var(--travertino);
+  stroke: color-mix(in srgb, var(--nero) 45%, transparent);
+}
+
+/* The knob can only travel inside the slot: across, then forward. Out again in the other order. */
+.across,
+.forward {
+  transition: transform 150ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.across {
+  transition-delay: 110ms;
+}
+
+.reverse:focus-visible .across {
+  transform: translateX(-38px);
+  transition-delay: 0s;
+}
+
+.reverse:focus-visible .forward {
+  transform: translateY(-18px);
+  transition-delay: 110ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reverse:hover .label {
+    color: var(--travertino);
+  }
+
+  .reverse:hover .across {
+    transform: translateX(-38px);
+    transition-delay: 0s;
+  }
+
+  .reverse:hover .forward {
+    transform: translateY(-18px);
+    transition-delay: 110ms;
+  }
+}

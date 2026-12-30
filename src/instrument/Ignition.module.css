@@ -1,0 +1,55 @@
+.curtain {
+  position: fixed;
+  z-index: var(--z-ignition);
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: var(--nero);
+}
+
+.curtain[data-run] {
+  display: grid;
+  animation: clear 1.5s steps(1, end) forwards;
+}
+
+.set {
+  display: grid;
+  justify-items: center;
+  gap: clamp(28px, 5vh, 44px);
+}
+
+.dial { width: min(64vw, 46vh, 340px) }
+
+.dial > g:first-of-type { animation: light 1.5s steps(1, end) both }
+.needle { animation: sweep 1.5s both }
+
+.wordmark {
+  font-size: clamp(.95rem, 1.4vw, 1.2rem);
+  animation: name .42s cubic-bezier(.2, .7, .2, 1) .34s both;
+}
+
+@keyframes clear {
+  to { visibility: hidden }
+}
+
+/* The bulbs strike once, drop, then hold. */
+@keyframes light {
+  0% { opacity: 0 }
+  5% { opacity: .5 }
+  8% { opacity: .12 }
+  11% { opacity: 1 }
+}
+
+@keyframes sweep {
+  0%, 13% { transform: rotate(-180deg); animation-timing-function: cubic-bezier(.5, 0, .25, 1) }
+  46% { transform: rotate(121.5deg); animation-timing-function: ease-out }
+  50% { transform: rotate(120deg); animation-timing-function: cubic-bezier(.45, 0, .2, 1) }
+  80% { transform: rotate(-160deg); animation-timing-function: ease-in-out }
+  88% { transform: rotate(-151deg); animation-timing-function: ease-in-out }
+  95%, 100% { transform: rotate(-153deg) }
+}
+
+@keyframes name {
+  from { clip-path: inset(-20% 100% -20% 0) }
+  to { clip-path: inset(-20% -5% -20% 0) }
+}
