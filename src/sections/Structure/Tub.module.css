@@ -1,0 +1,162 @@
+/* --above and --below are the dark bands that carry the notes; the photograph sits between them. */
+.sheet {
+  --above: 0rem;
+  --below: 8.5rem;
+  --photo-w: calc(var(--plate-w) / 0.96);
+  position: relative;
+  width: var(--plate-w);
+  height: calc(var(--photo-w) * 0.75 + var(--above) + var(--below));
+}
+
+.plate {
+  --subject: 0.96;
+  --band: 0;
+}
+
+/* A second, weaker lamp on the cloth only. The metal needs no help. Cool, or dodging would turn the carbon gold. */
+.lamp {
+  --lift: 0.85;
+  --cool: 120 125 139;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    30% 36% at 33% 45%,
+    rgb(var(--cool) / var(--lift)),
+    rgb(var(--cool) / calc(var(--lift) * 0.85)) 50%,
+    rgb(var(--cool) / 0)
+  );
+  mix-blend-mode: color-dodge;
+  opacity: var(--key, 1);
+}
+
+.callouts {
+  position: absolute;
+  inset: 0;
+}
+
+/* Same geometry as the photograph inside the plate, so every leader stays on its part. */
+.callout {
+  --photo: calc(100cqw / 0.96);
+  --point: calc(var(--above) + var(--photo) * 0.75 * var(--y));
+  position: absolute;
+  left: calc(50cqw + var(--photo) * (var(--x) - 0.5));
+  top: var(--point);
+  bottom: var(--foot);
+}
+
+.cloth {
+  --foot: 0.75rem;
+}
+
+.pockets {
+  --foot: 5.25rem;
+}
+
+.rod {
+  display: none;
+}
+
+.leader {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 1px;
+  background: var(--titanio);
+  clip-path: inset(-4px -4px calc((1 - var(--drawn, 1)) * (100% + 8px) - 4px));
+}
+
+.leader::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--travertino);
+  border-radius: 50%;
+  background: var(--nero);
+}
+
+.note {
+  position: absolute;
+  bottom: -0.25rem;
+  width: max-content;
+  max-width: min(14.5rem, 52cqw);
+}
+
+.note p {
+  text-wrap: balance;
+}
+
+.cloth .note {
+  left: 0.875rem;
+  clip-path: inset(0 calc((1 - var(--told, 1)) * 100%) 0 0);
+}
+
+.rod .note,
+.pockets .note {
+  right: 0.875rem;
+  text-align: right;
+  clip-path: inset(0 0 0 calc((1 - var(--told, 1)) * 100%));
+}
+
+.name {
+  color: var(--travertino);
+}
+
+@media (min-width: 1024px) {
+  .sheet {
+    --above: 9.5rem;
+    --below: 1.5rem;
+  }
+
+  /* No edge: the photograph comes up out of the page's black and runs off to the right. */
+  .plate {
+    --band: calc(9.5 / 11);
+    mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.3) 4%, rgb(0 0 0 / 0.75) 10%, #000 18%);
+  }
+
+  .lamp {
+    --lift: 0.6;
+  }
+
+  .rod,
+  .pockets {
+    display: block;
+    top: var(--head);
+    bottom: auto;
+    height: calc(var(--point) - var(--head));
+  }
+
+  .pockets {
+    --head: 0.5rem;
+  }
+
+  .rod {
+    --head: 5.25rem;
+  }
+
+  .rod .leader,
+  .pockets .leader {
+    clip-path: inset(calc((1 - var(--drawn, 1)) * (100% + 8px) - 4px) -4px -4px);
+  }
+
+  .rod .leader::after,
+  .pockets .leader::after {
+    top: auto;
+    bottom: -3px;
+  }
+
+  .rod .note,
+  .pockets .note {
+    top: -0.25rem;
+    bottom: auto;
+  }
+}
+
+/* Here the foot of the photograph runs under the tachometer. */
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .cloth .note {
+    max-width: 10.5rem;
+  }
+}
