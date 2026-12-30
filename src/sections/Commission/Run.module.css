@@ -1,0 +1,98 @@
+.run {
+  --rest: color-mix(in srgb, var(--titanio) 45%, var(--nero));
+  --tall: clamp(3.25rem, 8svh, 5.5rem);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) auto;
+}
+
+.mark {
+  display: block;
+  width: 2px;
+  height: var(--tall);
+  background: var(--rest);
+  transform-origin: bottom;
+}
+
+.chassis {
+  display: block;
+  margin-top: 0.625rem;
+  font: 400 var(--t-mark) / 1 var(--font-mono);
+  color: color-mix(in srgb, var(--titanio) 70%, var(--nero));
+}
+
+.car:first-child .mark {
+  width: 4px;
+  background: var(--rosso);
+}
+
+.car:first-child .chassis {
+  color: var(--travertino);
+}
+
+/* Stands where the thirteenth mark would. */
+.line {
+  height: var(--tall);
+  font: italic 400 var(--t-line) / var(--tall) var(--font-display);
+  font-variation-settings: "opsz" 26;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  color: var(--travertino);
+}
+
+.run[data-strike="wait"] .mark {
+  background: var(--rest);
+  transform: scaleY(0.09);
+}
+
+.run[data-strike="go"] .mark {
+  --at: calc(var(--turn) * 62ms);
+  animation:
+    rise var(--d-needle) var(--at) var(--ease-needle) backwards,
+    cool 700ms var(--at) ease-out;
+}
+
+/* A beat of dark before this car. */
+.run[data-strike="go"] .car:first-child .mark {
+  --at: 1000ms;
+  animation:
+    rise var(--d-needle) var(--at) var(--ease-needle) backwards,
+    fire 900ms var(--at) ease-out backwards;
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0.09);
+  }
+}
+
+@keyframes cool {
+  from {
+    background: var(--travertino);
+  }
+}
+
+@keyframes fire {
+  0% {
+    background: var(--rest);
+  }
+
+  2%,
+  20% {
+    background: var(--travertino);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .run {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) 2px;
+    row-gap: var(--s-3);
+  }
+
+  .line {
+    grid-area: 2 / 1 / auto / -1;
+    justify-self: end;
+    height: auto;
+    font-size: clamp(2rem, 6.4vw, 3.5rem);
+    line-height: 1.2;
+  }
+}
