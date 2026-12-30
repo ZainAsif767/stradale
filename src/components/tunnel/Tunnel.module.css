@@ -1,0 +1,97 @@
+.table {
+  container-type: inline-size;
+  display: flow-root;
+  background: var(--paper);
+  user-select: none;
+  pointer-events: none;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pulse {
+  animation: trace 1.5s linear infinite paused;
+}
+
+.art[data-moving="true"] .pulse {
+  animation-play-state: running;
+}
+
+@keyframes trace {
+  to { stroke-dashoffset: -320 }
+}
+
+.labels {
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  text-anchor: middle;
+  fill: var(--carbon);
+}
+
+.labels path {
+  vector-effect: non-scaling-stroke;
+  stroke: var(--muted);
+  stroke-width: .95;
+}
+
+.labels text {
+  paint-order: stroke fill;
+  stroke: var(--paper);
+  stroke-width: .42em;
+  stroke-linejoin: round;
+}
+
+.labels circle {
+  fill: var(--red);
+  stroke: var(--paper);
+  stroke-width: 1.8;
+}
+
+.section {
+  stroke-width: 1.05;
+}
+
+@container (max-width: 1150px) {
+  .labels { font-size: 14px }
+}
+
+@container (max-width: 940px) {
+  .labels { font-size: 18px }
+  .labels circle { r: 5px }
+  .labels text:not(.wing) { transform: translateY(6px) }
+  .section { stroke-width: 1.3 }
+}
+
+@container (max-width: 740px) {
+  .labels { font-size: 23px }
+  .labels circle { r: 7px }
+  .fine { display: none }
+  .art path { vector-effect: non-scaling-stroke }
+  .section path { vector-effect: none }
+  .section { stroke-width: 1.75 }
+  .art { overflow: visible; margin-block: 5% }
+  .labels text:not(.wing) { transform: translateY(14px) }
+  .wing { transform: translateY(-10px) }
+}
+
+@container (max-width: 560px) {
+  .labels { font-size: 29px }
+  .labels circle { r: 9px }
+  .section { stroke-width: 2 }
+  .labels text:not(.wing) { transform: translateY(26px) }
+}
+
+@container (max-width: 440px) {
+  .labels { font-size: 34px; letter-spacing: .03em }
+  .labels text:not(.wing) { transform: translateY(34px) }
+  .wing { transform: translateY(-20px) }
+  .art { margin-block: 7% }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none }
+}
