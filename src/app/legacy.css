@@ -1,0 +1,389 @@
+:where(main:has(> .instrument)) {
+  color-scheme: dark;
+  --black: #090a0c;
+  --metal: #13161b;
+  --line: #232830;
+  --steel: #9aa3b2;
+  --ink: #f2f4f7;
+  --signal: #e8451e;
+  --pad: 4.45vw;
+  --deck: calc(clamp(112px, 15.6svh, 158px) + env(safe-area-inset-bottom));
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+:where(main:has(> .instrument)) * { box-sizing: border-box }
+:where(main:has(> .instrument)) { margin: 0; color: var(--ink); font: 12px var(--mono); font-variant-numeric: tabular-nums; letter-spacing: .09em }
+:where(main:has(> .instrument)) figure, :where(main:has(> .instrument)) h1, :where(main:has(> .instrument)) h2, :where(main:has(> .instrument)) h3, :where(main:has(> .instrument)) p, :where(main:has(> .instrument)) dl, :where(main:has(> .instrument)) dd { margin: 0 }
+:where(main:has(> .instrument)) button, :where(main:has(> .instrument)) input, :where(main:has(> .instrument)) select, :where(main:has(> .instrument)) textarea { color: inherit; font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; border-radius: 0; min-width: 0 }
+:where(main:has(> .instrument)) button, :where(main:has(> .instrument)) select, :where(main:has(> .instrument)) summary, :where(main:has(> .instrument)) input[type=range] { cursor: pointer }
+:where(main:has(> .instrument)) button { text-transform: uppercase }
+:where(main:has(> .instrument)) button:disabled { opacity: .4; cursor: default }
+:where(main:has(> .instrument)) button:hover:enabled { color: white }
+:where(main:has(> .instrument)) :focus-visible { outline: 2px solid white; outline-offset: 3px }
+:where(main:has(> .instrument)) main:focus { outline: none }
+:where(main:has(> .instrument)) [hidden] { display: none !important }
+:where(main:has(> .instrument)) .small, :where(main:has(> .instrument)) .legend, :where(main:has(> .instrument)) .cut-caption, :where(main:has(> .instrument)) .live, :where(main:has(> .instrument)) figcaption, :where(main:has(> .instrument)) .stepper, :where(main:has(> .instrument)) .gear { text-transform: uppercase }
+:where(main:has(> .instrument)) .small, :where(main:has(> .instrument)) .legend, :where(main:has(> .instrument)) .cut-caption { color: var(--steel); font: 400 clamp(10px,.8vw,14px)/1.5 var(--mono); letter-spacing: .12em }
+
+:where(main:has(> .instrument)) .journey { height: calc(720svh - var(--deck)) }
+:where(main:has(> .instrument)) .bay {
+  height: calc(100svh - var(--deck));
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse 69% 48% at 51% 59%,#373b40 0%,#1c2025 41%,#101215 69%,#090a0c 100%);
+}
+:where(main:has(> .instrument)) .bay::before, :where(main:has(> .instrument)) .bay::after { content: ""; position: absolute; inset: 0; pointer-events: none }
+:where(main:has(> .instrument)) .bay::before {
+  background: linear-gradient(#acbfdd0d 1px,transparent 1px),linear-gradient(90deg,#acbfdd0d 1px,transparent 1px);
+  background-size: 6.25vw 6.25vw;
+  background-position: center;
+  mask-image: linear-gradient(transparent,#000 26% 76%,transparent);
+}
+:where(main:has(> .instrument)) .bay::after { background: repeating-linear-gradient(0deg,#ced0dc06 0 1px,transparent 1px 3px); opacity: .45 }
+:where(main:has(> .instrument)) #scene { position: absolute; width: 100%; height: 100%; inset: 0; overflow: visible; pointer-events: none }
+:where(main:has(> .instrument)) .annotations { font: 11px var(--mono); letter-spacing: 1.3px; fill: #d6dae0 }
+:where(main:has(> .instrument)) .annotations path { fill: none; stroke: #abb0b8; stroke-width: .85 }
+:where(main:has(> .instrument)) .annotations circle { fill: var(--signal); stroke: #17191b; stroke-width: 2 }
+:where(main:has(> .instrument)) #draft, :where(main:has(> .instrument)) #construction { fill: none; stroke: #ccd5df; stroke-width: 1.1; stroke-linejoin: round }
+:where(main:has(> .instrument)) #construction { stroke: #97a7b6; stroke-width: .7 }
+:where(main:has(> .instrument)) .pulse { animation: air var(--duration) linear infinite }
+@keyframes air { to { stroke-dashoffset: -240 } }
+:where(main:has(> .instrument)) #scene[data-paused=true] .pulse { animation-play-state: paused }
+:where(main:has(> .instrument)) .stamp, :where(main:has(> .instrument)) .telemetry { position: absolute; top: 5.7svh; z-index: 1 }
+:where(main:has(> .instrument)) .stamp { left: var(--pad) }
+:where(main:has(> .instrument)) .brand { display: flex; align-items: center; gap: 12px; font: bold italic clamp(14px,1.28vw,23px)/1 Arial,sans-serif; letter-spacing: .22em }
+:where(main:has(> .instrument)) .brand::before { content: ""; width: 1.85em; height: .78em; background: repeating-linear-gradient(90deg,var(--signal) 0 24%,transparent 24% 38%); transform: skew(-28deg); margin-left: 4px }
+:where(main:has(> .instrument)) h1 { margin: 1.9svh 0 1.55svh; width: min(25vw,40svh); line-height: 0 }
+:where(main:has(> .instrument)) h1 svg { width: 100%; height: auto }
+:where(main:has(> .instrument)) .serial { display: flex; align-items: center; gap: 13px; color: #b7bbc0; font-size: clamp(10px,.84vw,14px); letter-spacing: .14em }
+:where(main:has(> .instrument)) .serial::before { content: ""; width: 4.5em; height: 1em; background: repeating-linear-gradient(90deg,#979da4 0 1px,transparent 1px 3px,#979da4 3px 6px,transparent 6px 8px,#979da4 8px 9px,transparent 9px 13px,#979da4 13px 15px,transparent 15px 17px) }
+:where(main:has(> .instrument)) .telemetry { right: var(--pad); text-align: right }
+:where(main:has(> .instrument)) .live { display: flex; align-items: center; gap: 10px; font-size: clamp(10px,.82vw,14px); letter-spacing: .14em }
+:where(main:has(> .instrument)) .live::before { content: ""; height: 1px; background: #ffffff38; flex: 1 }
+:where(main:has(> .instrument)) .live::after { content: ""; background: var(--signal); width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 11px #e8451e99 }
+:where(main:has(> .instrument)) .meters { display: flex; justify-content: space-between; margin-top: 2.3svh; gap: 1.55vw }
+:where(main:has(> .instrument)) .meter { display: grid; gap: 6px; min-width: max(92px,8.75vw) }
+:where(main:has(> .instrument)) .meter + .meter { border-left: 1px solid #ffffff2b; padding-left: 1.55vw }
+:where(main:has(> .instrument)) .readout { display: flex; align-items: baseline; justify-content: flex-end; gap: 7px; font-size: clamp(11px,1vw,18px); color: #b7bbc0; letter-spacing: 0 }
+:where(main:has(> .instrument)) .readout output { font-size: clamp(28px,2.85vw,54px); letter-spacing: -.07em; line-height: 1; color: var(--ink) }
+
+:where(main:has(> .instrument)) .control-row { position: absolute; bottom: 3.1svh; left: var(--pad); right: var(--pad); display: flex; align-items: center; gap: 22px }
+:where(main:has(> .instrument)) .model { margin-left: auto; letter-spacing: .07em }
+:where(main:has(> .instrument)) .stage-action, :where(main:has(> .instrument)) .advance, :where(main:has(> .instrument)) .legend, :where(main:has(> .instrument)) .legend span { display: flex; align-items: center }
+:where(main:has(> .instrument)) .stage-action, :where(main:has(> .instrument)) .legend { gap: 24px }
+:where(main:has(> .instrument)) .advance { gap: 16px; font: italic 800 clamp(16px,1.6vw,30px)/1 var(--sans); letter-spacing: .055em; min-height: 44px }
+:where(main:has(> .instrument)) .arrow, :where(main:has(> .instrument)) .pause { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ffffff50 }
+:where(main:has(> .instrument)) .arrow { border-color: var(--signal) }
+:where(main:has(> .instrument)) .arrow svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.5 }
+:where(main:has(> .instrument)) .advance:hover .arrow { background: var(--signal) }
+:where(main:has(> .instrument)) .pause { width: 44px; height: 44px }
+:where(main:has(> .instrument)) .pause:hover { border-color: white }
+:where(main:has(> .instrument)) .pause svg { width: 13px; fill: currentColor }
+:where(main:has(> .instrument)) .legend span { gap: 10px }
+:where(main:has(> .instrument)) .legend span::before { content: ""; width: 31px; height: 1px; background: #a9b3bd }
+:where(main:has(> .instrument)) .legend span:first-child::before { background: var(--signal); height: 2px }
+:where(main:has(> .instrument)) .mobile-notes { display: none }
+:where(main:has(> .instrument)) .cut-caption { max-width: 38em; color: var(--ink) }
+:where(main:has(> .instrument)) .control-row[data-cut=true] { right: 29vw; display: grid; gap: 4px; justify-items: start }
+:where(main:has(> .instrument)) .control-row[data-cut=true] .model { margin: 0 }
+:where(main:has(> .instrument)) .control-row[data-cut=true] .pause { position: absolute; right: 0 }
+:where(main:has(> .instrument)) .inset { position: absolute; bottom: 2.6svh; right: var(--pad); width: min(20vw,30svh); border: 1px solid #737a81; padding: 4px; background: #0d0f12 }
+:where(main:has(> .instrument)) .inset img { display: block; width: 100%; aspect-ratio: 2.22; object-fit: cover; object-position: 50% 77% }
+:where(main:has(> .instrument)) figcaption { display: flex; justify-content: space-between; padding: 9px 7px 5px; font-size: clamp(10px,.78vw,14px) }
+:where(main:has(> .instrument)) figcaption span { color: var(--steel) }
+:where(main:has(> .instrument)) .next-view { min-height: 44px; border-bottom: 1px solid var(--signal) }
+
+:where(main:has(> .instrument)) .deck {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 0;
+  height: var(--deck);
+  padding: 0 var(--pad) env(safe-area-inset-bottom);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 33%;
+  gap: 5vw;
+  align-items: center;
+  background: linear-gradient(178deg,#131518,#0b0c0f 80%);
+  border-top: 1px solid #ffffff38;
+}
+:where(main:has(> .instrument)) .gears { position: relative; display: grid; grid-template-columns: repeat(4,1fr); height: 78px }
+:where(main:has(> .instrument)) .gear { display: flex; align-items: center; gap: .65vw; color: var(--steel); position: relative; padding-bottom: 32px; font: 600 clamp(12px,1.08vw,19px) var(--sans); letter-spacing: .065em }
+:where(main:has(> .instrument)) .gear b { font: normal .85em var(--mono) }
+:where(main:has(> .instrument)) .gear[aria-current=true] { color: white }
+:where(main:has(> .instrument)) .gear[aria-current=true] b, :where(main:has(> .instrument)) .stepper b { color: var(--signal) }
+:where(main:has(> .instrument)) .gear::after { position: absolute; content: ""; height: 9px; width: 9px; left: 3px; bottom: 13px; background: #81868b; box-shadow: 0 0 0 4px #101114 }
+:where(main:has(> .instrument)) .gear[aria-current=true]::after { background: var(--signal); box-shadow: 0 0 0 3px #111214,0 0 0 4px var(--signal) }
+:where(main:has(> .instrument)) .rail { position: absolute; inset: auto 0 17px 7px; height: 1px; background: #4e5358 }
+:where(main:has(> .instrument)) .rail::before { content: ""; position: absolute; width: 100%; height: 6px; bottom: -3px; background: repeating-linear-gradient(90deg,#53565c 0 1px,transparent 1px 10px) }
+:where(main:has(> .instrument)) .rail::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc((75% + 5.25px) * var(--travel)); background: var(--signal) }
+:where(main:has(> .instrument)) .progress { position: absolute; right: 0; bottom: 9px; padding-left: 16px; background: #0f1013; letter-spacing: .05em; font-size: 13px }
+:where(main:has(> .instrument)) .speedbox { padding-left: 3.2vw; border-left: 1px solid #ffffff2b }
+:where(main:has(> .instrument)) .speedtop, :where(main:has(> .instrument)) .scale, :where(main:has(> .instrument)) .stepper { display: flex; align-items: center; justify-content: space-between }
+:where(main:has(> .instrument)) .speedtop label { display: flex; gap: 10px; align-items: center; font: 600 clamp(12px,1vw,18px) var(--sans); letter-spacing: .08em; text-transform: uppercase }
+:where(main:has(> .instrument)) .speedtop svg { width: 24px; stroke: currentColor; stroke-width: 1.6; fill: none }
+:where(main:has(> .instrument)) .speedtop output { font-size: 17px; letter-spacing: 0 }
+:where(main:has(> .instrument)) .speedtop output span { font-size: 13px; color: #aeb3b8 }
+:where(main:has(> .instrument)) input[type=range] { appearance: none; display: block; width: 100%; height: 40px; margin: 0; background: linear-gradient(to right,var(--signal) var(--fill),#484c51 var(--fill)) center/100% 3px no-repeat }
+:where(main:has(> .instrument)) input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 20px; border: 2px solid var(--signal); box-shadow: 0 0 0 3px #101114; background: linear-gradient(90deg,var(--signal) 40%,#ffe1d7 40% 60%,var(--signal) 60%) }
+:where(main:has(> .instrument)) input[type=range]::-moz-range-thumb { width: 14px; height: 20px; background: var(--signal); border: 0; border-radius: 0 }
+:where(main:has(> .instrument)) .scale { font-size: 11px; color: var(--steel) }
+:where(main:has(> .instrument)) .stepper { display: none; font-size: 11px; letter-spacing: .04em }
+:where(main:has(> .instrument)) .stepper strong { margin-left: .5em }
+:where(main:has(> .instrument)) .stepper button { min-height: 44px; min-width: 54px; font-weight: bold; border: 1px solid #626974 }
+:where(main:has(> .instrument)) .stepper button:hover:enabled { border-color: var(--signal) }
+
+:where(main:has(> .instrument)) .plate-cache { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none }
+:where(main:has(> .instrument)) .assembly { position: absolute; inset: 21svh var(--pad) 7svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 2svh }
+:where(main:has(> .instrument)) .assembly-body { display: flex; align-items: center; justify-content: center; gap: 5vw; container-type: size }
+:where(main:has(> .instrument)) .assembly figure { aspect-ratio: 4 / 3; width: min(60cqw, 133cqh); position: relative; background: var(--metal); outline: 1px solid #ffffff35; outline-offset: 4px }
+:where(main:has(> .instrument)) .assembly figure.wide { aspect-ratio: 16 / 9; width: min(60cqw,177cqh) }
+:where(main:has(> .instrument)) .assembly img { display: block; width: 100%; height: 100%; object-fit: contain }
+:where(main:has(> .instrument)) .assembly figure span, :where(main:has(> .instrument)) .notes li::before { font: 12px var(--mono); width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--signal); background: var(--black); color: var(--ink) }
+:where(main:has(> .instrument)) .assembly figure span { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 4px #0005 }
+:where(main:has(> .instrument)) .notes { width: 33%; max-width: 480px }
+:where(main:has(> .instrument)) .notes h2, :where(main:has(> .instrument)) .bench h2, :where(main:has(> .instrument)) .dossier h2 { font: italic 800 clamp(24px,3.2vw,62px)/1 var(--sans); letter-spacing: -.04em; text-transform: uppercase; margin: 1.6svh 0 }
+:where(main:has(> .instrument)) .notes ol { margin: 0; padding: 0; list-style: none; counter-reset: items }
+:where(main:has(> .instrument)) .notes li { display: flex; align-items: center; gap: 14px; padding: 1svh 0; border-top: 1px solid #ffffff26; font: clamp(13px,1.12vw,19px)/1.35 var(--sans); letter-spacing: .01em }
+:where(main:has(> .instrument)) .notes li::before { counter-increment: items; content: counter(items); flex-shrink: 0 }
+:where(main:has(> .instrument)) .plate-tabs { display: grid; grid-template-columns: repeat(4,1fr); width: min(100%,820px); margin: auto; position: relative; z-index: 1 }
+:where(main:has(> .instrument)) .plate-tabs button, :where(main:has(> .instrument)) .bench button { background: var(--metal); min-height: 44px; border: 1px solid #414750; color: #c4cbd6; font: 600 clamp(11px,.88vw,15px)/1.35 var(--sans); letter-spacing: .06em; padding: 10px 14px }
+:where(main:has(> .instrument)) .plate-tabs button:hover, :where(main:has(> .instrument)) .bench button:hover { background: var(--line) }
+:where(main:has(> .instrument)) .plate-tabs button[aria-pressed=true], :where(main:has(> .instrument)) .bench button[aria-pressed=true], :where(main:has(> .instrument)) .bench button[aria-checked=true] { color: white; border-color: var(--signal); box-shadow: inset 0 -2px var(--signal) }
+
+:where(main:has(> .instrument)) .bench, :where(main:has(> .instrument)) .dossier { padding: 6svh var(--pad) calc(var(--deck) + 6svh); background: var(--black); border-top: 1px solid var(--line); font: 15px/1.55 var(--sans); letter-spacing: 0 }
+:where(main:has(> .instrument)) .bench-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 4svh }
+:where(main:has(> .instrument)) .bench h2 { font-size: clamp(32px,4vw,76px) }
+:where(main:has(> .instrument)) .bench h3, :where(main:has(> .instrument)) .dossier h3 { font: 700 italic clamp(19px,1.6vw,31px)/1.15 var(--sans); text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 22px }
+:where(main:has(> .instrument)) .units, :where(main:has(> .instrument)) .actions, :where(main:has(> .instrument)) .switches { display: flex; gap: 6px }
+:where(main:has(> .instrument)) .units button { min-width: 88px }
+:where(main:has(> .instrument)) .bench-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.28fr) minmax(0,.92fr); gap: 38px 3vw }
+:where(main:has(> .instrument)) .bench-grid section { padding: 24px 0 0; border-top: 1px solid #434952; min-width: 0 }
+:where(main:has(> .instrument)) .bench label, :where(main:has(> .instrument)) .bench summary { display: block; font: 12px/1.45 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: #c0c8d3 }
+:where(main:has(> .instrument)) .presets { margin-bottom: 24px; display: grid; gap: 5px }
+:where(main:has(> .instrument)) .presets button { display: flex; justify-content: space-between; align-items: center }
+:where(main:has(> .instrument)) .presets small { font: 11px var(--mono); color: #bdc5cf }
+:where(main:has(> .instrument)) .adjust label { display: flex; justify-content: space-between }
+:where(main:has(> .instrument)) .adjust output { color: var(--ink) }
+:where(main:has(> .instrument)) .adjust { margin: 8px 0 }
+:where(main:has(> .instrument)) .switches { margin: 8px 0 20px }
+:where(main:has(> .instrument)) .switches button { padding: 8px 3px; flex: 1; font-size: 11px }
+:where(main:has(> .instrument)) .switches span { display: block; font: 12px var(--mono); margin-top: 5px }
+:where(main:has(> .instrument)) .bench select, :where(main:has(> .instrument)) .commission input, :where(main:has(> .instrument)) .bench textarea { display: block; width: 100%; padding: 10px; min-height: 44px; background: var(--metal); border: 1px solid #414750; margin: 6px 0 14px; font: 16px var(--sans); color: var(--ink); letter-spacing: 0 }
+:where(main:has(> .instrument)) .bench textarea { resize: vertical }
+:where(main:has(> .instrument)) .bench .hardware { display: grid; align-items: center; grid-template-columns: 62px minmax(0,1fr); gap: 6px }
+:where(main:has(> .instrument)) .hardware select { margin: 4px 0; font-size: 14px }
+:where(main:has(> .instrument)) .reset { width: 100%; margin-top: 12px }
+:where(main:has(> .instrument)) .plot-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12px var(--mono); color: #bcc6d4 }
+:where(main:has(> .instrument)) .plot-key span::before { content: ""; display: inline-block; width: 20px; height: 2px; margin: 0 8px 3px 0; background: var(--ink) }
+:where(main:has(> .instrument)) .plot-key span + span::before { background: var(--signal); height: 3px }
+:where(main:has(> .instrument)) .bench svg { display: block; width: 100%; margin: 24px auto 16px; fill: none }
+:where(main:has(> .instrument)) .plot-caption { margin: 0 0 15px; color: #b9c1cc; font-size: 13px }
+:where(main:has(> .instrument)) .chart path { stroke: #303640 }
+:where(main:has(> .instrument)) .chart text { font: 15px var(--mono); fill: #c6ccd4 }
+:where(main:has(> .instrument)) .lap svg { width: 85%; max-height: 200px }
+:where(main:has(> .instrument)) table { border-collapse: collapse; width: 100%; font: clamp(12px,.95vw,16px)/1.4 var(--mono); text-align: right }
+:where(main:has(> .instrument)) td, :where(main:has(> .instrument)) th { border-top: 1px solid #343941; padding: 13px 0 13px 6px; font-weight: 400 }
+:where(main:has(> .instrument)) th:first-child { text-align: left; padding-left: 0 }
+:where(main:has(> .instrument)) th { color: #b1bccb }
+:where(main:has(> .instrument)) thead th { font-size: .9em; text-transform: uppercase }
+:where(main:has(> .instrument)) .summary p, :where(main:has(> .instrument)) .export p, :where(main:has(> .instrument)) .commission p, :where(main:has(> .instrument)) .dossier p { margin: 12px 0; color: #c4cbd6; overflow-wrap: anywhere }
+:where(main:has(> .instrument)) .summary p:first-of-type { font: 14px/1.5 var(--mono); color: var(--ink) }
+:where(main:has(> .instrument)) .actions { flex-wrap: wrap }
+:where(main:has(> .instrument)) .bench summary { display: list-item; min-height: 46px; padding: 14px 0; border-block: 1px solid #343941 }
+:where(main:has(> .instrument)) .export dl { font: 12px/1.5 var(--mono) }
+:where(main:has(> .instrument)) .export dl div { display: flex; gap: 12px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line) }
+:where(main:has(> .instrument)) dt { color: var(--steel) }
+:where(main:has(> .instrument)) dd { text-align: right; overflow-wrap: anywhere }
+:where(main:has(> .instrument)) .commission strong { color: white; font: 16px var(--mono) }
+:where(main:has(> .instrument)) .dossier { max-width: 1024px; margin: auto }
+:where(main:has(> .instrument)) .dossier a { color: var(--ink); text-underline-offset: 4px }
+:where(main:has(> .instrument)) .dossier img { width: 100%; height: auto; margin-top: 20px }
+:where(main:has(> .instrument)) .dossier h3 { margin: 36px 0 12px }
+:where(main:has(> .instrument)) .dossier caption { text-align: left; padding: 12px 0 }
+
+@media (max-width: 1120px) {
+  :where(main:has(> .instrument)) .deck { gap: 3vw; grid-template-columns: minmax(0,1fr) 31% }
+  :where(main:has(> .instrument)) .gear { font-size: 11px; letter-spacing: .015em; gap: .4vw }
+  :where(main:has(> .instrument)) .speedbox { padding-left: 2.5vw }
+  :where(main:has(> .instrument)) .speedtop svg { display: none }
+  :where(main:has(> .instrument)) .legend { gap: 12px }
+  :where(main:has(> .instrument)) .control-row { gap: 14px }
+  :where(main:has(> .instrument)) .bench-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  :where(main:has(> .instrument)) figcaption span { display: none }
+  :where(main:has(> .instrument)) .notes li { gap: 8px }
+}
+
+@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
+  :where(main:has(> .instrument)) { --pad: 5vw; --deck: calc(152px + env(safe-area-inset-bottom)) }
+  :where(main:has(> .instrument)) .deck { display: flex; flex-direction: column; justify-content: center; gap: 10px }
+  :where(main:has(> .instrument)) .gears, :where(main:has(> .instrument)) .annotations { display: none }
+  :where(main:has(> .instrument)) .stepper { display: flex; width: 100% }
+  :where(main:has(> .instrument)) .stepper::after { content: ""; position: absolute; top: -1px; left: 0; width: calc(var(--travel) * 100%); height: 2px; background: var(--signal) }
+  :where(main:has(> .instrument)) .speedbox { padding: 0; border: 0; width: 100% }
+  :where(main:has(> .instrument)) .speedtop svg { display: block; width: 19px }
+  :where(main:has(> .instrument)) .speedtop output { font-size: 15px }
+  :where(main:has(> .instrument)) .speedtop output span, :where(main:has(> .instrument)) .scale { font-size: 11px }
+  :where(main:has(> .instrument)) .stamp, :where(main:has(> .instrument)) .telemetry { top: 4.6svh }
+  :where(main:has(> .instrument)) h1 { width: 43vw; margin: 13px 0 }
+  :where(main:has(> .instrument)) .brand { font-size: clamp(11px,2.6vw,16px); gap: 7px }
+  :where(main:has(> .instrument)) .serial { font-size: clamp(9px,2vw,11px); gap: 6px; letter-spacing: .055em }
+  :where(main:has(> .instrument)) .serial::before { width: 2.55em }
+  :where(main:has(> .instrument)) .telemetry { width: 36vw }
+  :where(main:has(> .instrument)) .live { font-size: 9px; gap: 6px; letter-spacing: .07em }
+  :where(main:has(> .instrument)) .meters { display: grid; justify-content: end; gap: 10px; margin-top: 12px }
+  :where(main:has(> .instrument)) .meter { gap: 2px; min-width: 0 }
+  :where(main:has(> .instrument)) .meter + .meter { border: 0; padding: 0 }
+  :where(main:has(> .instrument)) .readout output { font-size: clamp(21px,5.8vw,28px) }
+  :where(main:has(> .instrument)) .readout { font-size: 11px }
+  :where(main:has(> .instrument)) .small, :where(main:has(> .instrument)) .legend, :where(main:has(> .instrument)) .cut-caption { font-size: 9px; letter-spacing: .055em }
+  :where(main:has(> .instrument)) .control-row, :where(main:has(> .instrument)) .control-row[data-cut=true] { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 5px; bottom: 2.7svh; right: var(--pad); align-items: center }
+  :where(main:has(> .instrument)) .stage-action { flex-wrap: wrap; gap: 6px }
+  :where(main:has(> .instrument)) .model { margin: 0; grid-column: 1 / -1; grid-row: 2 }
+  :where(main:has(> .instrument)) .pause, :where(main:has(> .instrument)) .control-row[data-cut=true] .pause { position: relative; grid-column: 2; grid-row: 1; right: auto }
+  :where(main:has(> .instrument)) .arrow { width: 34px; height: 34px }
+  :where(main:has(> .instrument)) .advance { gap: 10px; font-size: 15px }
+  :where(main:has(> .instrument)) .legend span { gap: 5px }
+  :where(main:has(> .instrument)) .legend span::before { width: 16px }
+  :where(main:has(> .instrument)) .mobile-notes { display: block; color: #cbd3de; font: 11px/1.4 var(--sans); letter-spacing: .01em }
+  :where(main:has(> .instrument)) .inset { width: min(37vw,22svh); bottom: 8svh }
+  :where(main:has(> .instrument)) figcaption { font-size: 9px; justify-content: center; padding: 5px 0 1px }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .stage-action { max-width: 52vw; min-height: 12svh; align-content: center }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .pause { grid-row: 2; justify-self: end; margin-block: -12px }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .model { grid-column: 1 }
+  :where(main:has(> .instrument)) .assembly { top: 26svh; bottom: 7svh; gap: 1svh }
+  :where(main:has(> .instrument)) .assembly-body { flex-direction: column; gap: 1.8svh }
+  :where(main:has(> .instrument)) .assembly figure, :where(main:has(> .instrument)) .assembly figure.wide { width: min(96cqw, 82cqh); max-height: 58cqh; outline-offset: 2px }
+  :where(main:has(> .instrument)) .assembly figure.wide { width: min(96cqw,103cqh) }
+  :where(main:has(> .instrument)) .assembly figure span, :where(main:has(> .instrument)) .notes li::before { width: 17px; height: 17px; font-size: 10px }
+  :where(main:has(> .instrument)) .notes { width: 100% }
+  :where(main:has(> .instrument)) .notes h2 { font-size: 20px; margin: 0 0 6px }
+  :where(main:has(> .instrument)) .notes li { font-size: 12px; padding: 3px 0 }
+  :where(main:has(> .instrument)) .notes .small { display: none }
+  :where(main:has(> .instrument)) .plate-tabs button { font-size: clamp(9px,2.3vw,12px); padding: 4px 1px; letter-spacing: 0 }
+  :where(main:has(> .instrument)) .bench-head { flex-direction: column; align-items: start }
+  :where(main:has(> .instrument)) .bench-grid { grid-template-columns: minmax(0,1fr) }
+  :where(main:has(> .instrument)) .bench h2 { font-size: clamp(30px,8vw,44px) }
+  :where(main:has(> .instrument)) .bench, :where(main:has(> .instrument)) .dossier { padding-top: 4svh }
+  :where(main:has(> .instrument)) .hardware select { font-size: 16px }
+  :where(main:has(> .instrument)) .chart text { font-size: 17px }
+  :where(main:has(> .instrument)) .dossier table { font-size: 10px }
+}
+
+@media (max-width: 768px) and (max-height: 720px) and (orientation: portrait) {
+  :where(main:has(> .instrument)) { --deck: calc(132px + env(safe-area-inset-bottom)) }
+  :where(main:has(> .instrument)) .deck { gap: 5px }
+  :where(main:has(> .instrument)) .stamp, :where(main:has(> .instrument)) .telemetry { top: 3.2svh }
+  :where(main:has(> .instrument)) .meters { gap: 6px; margin-top: 7px }
+  :where(main:has(> .instrument)) .meter { gap: 0 }
+  :where(main:has(> .instrument)) .readout output { font-size: 19px }
+  :where(main:has(> .instrument)) .assembly { top: 24svh; bottom: 7svh }
+  :where(main:has(> .instrument)) .assembly-body { gap: 8px }
+  :where(main:has(> .instrument)) .assembly figure, :where(main:has(> .instrument)) .assembly figure.wide { width: min(92cqw, 70cqh); max-height: 52cqh }
+  :where(main:has(> .instrument)) .assembly figure.wide { width: min(92cqw,92cqh) }
+  :where(main:has(> .instrument)) .notes li { font-size: 11px; padding: 2px 0 }
+  :where(main:has(> .instrument)) .notes h2 { font-size: 17px; margin-bottom: 4px }
+  :where(main:has(> .instrument)) .control-row, :where(main:has(> .instrument)) .control-row[data-cut=true] { gap: 6px; bottom: 2svh }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .stage-action { min-height: 16svh }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .mobile-notes { display: none }
+  :where(main:has(> .instrument)) .inset { bottom: calc(2svh + 46px) }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  :where(main:has(> .instrument)) { --deck: calc(84px + env(safe-area-inset-bottom)) }
+  :where(main:has(> .instrument)) .stamp, :where(main:has(> .instrument)) .telemetry { top: 3.8svh }
+  :where(main:has(> .instrument)) h1 { width: min(23vw,36svh); margin: 6px 0 }
+  :where(main:has(> .instrument)) .brand { font-size: 11px; gap: 6px }
+  :where(main:has(> .instrument)) .serial, :where(main:has(> .instrument)) .live, :where(main:has(> .instrument)) .small, :where(main:has(> .instrument)) .cut-caption, :where(main:has(> .instrument)) .legend { font-size: 9px; letter-spacing: .05em }
+  :where(main:has(> .instrument)) .serial::before { width: 2em }
+  :where(main:has(> .instrument)) .telemetry { width: auto }
+  :where(main:has(> .instrument)) .meters { display: flex; gap: 12px; margin-top: 6px }
+  :where(main:has(> .instrument)) .meter { gap: 1px }
+  :where(main:has(> .instrument)) .meter + .meter { border-left: 1px solid #ffffff2b; padding-left: 12px }
+  :where(main:has(> .instrument)) .readout { font-size: 10px; gap: 4px }
+  :where(main:has(> .instrument)) .readout output { font-size: 21px }
+  :where(main:has(> .instrument)) .deck { display: grid; grid-template-columns: minmax(0,1fr) 34%; gap: 5vw }
+  :where(main:has(> .instrument)) .speedtop label, :where(main:has(> .instrument)) .speedtop output, :where(main:has(> .instrument)) .speedtop output span { font-size: 11px }
+  :where(main:has(> .instrument)) .speedtop svg, :where(main:has(> .instrument)) .annotations { display: none }
+  :where(main:has(> .instrument)) .scale { font-size: 9px }
+  :where(main:has(> .instrument)) .control-row, :where(main:has(> .instrument)) .control-row[data-cut=true] { display: flex; align-items: center; gap: 14px; bottom: 1.4svh; right: var(--pad) }
+  :where(main:has(> .instrument)) .advance { font-size: 14px; gap: 9px }
+  :where(main:has(> .instrument)) .arrow { width: 30px; height: 30px; min-width: 30px }
+  :where(main:has(> .instrument)) .pause { min-width: 44px }
+  :where(main:has(> .instrument)) .arrow svg { width: 15px }
+  :where(main:has(> .instrument)) .pause svg { width: 11px }
+  :where(main:has(> .instrument)) .model { margin-left: auto; white-space: nowrap }
+  :where(main:has(> .instrument)) .stage-action { gap: 10px; flex-wrap: nowrap }
+  :where(main:has(> .instrument)) .mobile-notes { display: block; max-width: 25vw; font-size: 10px }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] { right: calc(var(--pad) + 32svh) }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .stage-action { max-width: 38vw; min-height: 0 }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .pause { position: static; margin: 0 }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .mobile-notes { display: none }
+  :where(main:has(> .instrument)) .control-row[data-cut=true] .model { white-space: normal; margin-left: auto }
+  :where(main:has(> .instrument)) .inset { width: 28svh; bottom: 2svh }
+  :where(main:has(> .instrument)) figcaption { font-size: 8px; padding: 4px 0 0; justify-content: center }
+  :where(main:has(> .instrument)) figcaption span { display: none }
+  :where(main:has(> .instrument)) .assembly { inset: 22svh var(--pad) 6svh; gap: 1.8svh }
+  :where(main:has(> .instrument)) .assembly-body { flex-direction: row; gap: 5vw }
+  :where(main:has(> .instrument)) .assembly figure, :where(main:has(> .instrument)) .assembly figure.wide { width: min(48cqw,133cqh); max-height: none }
+  :where(main:has(> .instrument)) .assembly figure.wide { width: min(48cqw,177cqh) }
+  :where(main:has(> .instrument)) .assembly figure span, :where(main:has(> .instrument)) .notes li::before { width: 17px; height: 17px; font-size: 10px }
+  :where(main:has(> .instrument)) .notes { width: 42% }
+  :where(main:has(> .instrument)) .notes .small { display: none }
+  :where(main:has(> .instrument)) .notes h2 { font-size: 18px; margin: 0 0 6px }
+  :where(main:has(> .instrument)) .notes li { font-size: 11px; padding: 3px 0 }
+  :where(main:has(> .instrument)) .plate-tabs button { font-size: 10px; padding: 4px 0 }
+  :where(main:has(> .instrument)) .bench-head { margin-bottom: 22px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(main:has(> .instrument)) .pulse { animation: none }
+  :where(main:has(> .instrument)) .journey[inert] { height: 0; overflow: hidden }
+  :where(main:has(> .instrument)) .journey, :where(main:has(> .instrument)) .bay { position: relative; height: calc(100svh - var(--deck)) }
+  :where(main:has(> .instrument)) .deck { grid-template-columns: minmax(0,1fr) 125px minmax(210px,27%); gap: 2vw }
+  :where(main:has(> .instrument)) .stepper { display: flex; gap: 5px }
+  :where(main:has(> .instrument)) .stepper span, :where(main:has(> .instrument)) .stepper::after { display: none }
+  :where(main:has(> .instrument)) .gear { font-size: clamp(10px,.95vw,16px) }
+  :where(main:has(> .instrument)) .gears { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1fr; gap: 4px; height: auto; width: 100% }
+  :where(main:has(> .instrument)) .gear { justify-content: center; flex-direction: column; min-height: 44px; padding: 2px; border: 1px solid #414750 }
+  :where(main:has(> .instrument)) .gear[aria-current=true] { border-color: var(--signal) }
+  :where(main:has(> .instrument)) .gear::after, :where(main:has(> .instrument)) .rail, :where(main:has(> .instrument)) .progress { display: none }
+  :where(main:has(> .instrument)) .arrow { transform: rotate(-90deg) }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 768px) {
+  :where(main:has(> .instrument)) { --deck: calc(188px + env(safe-area-inset-bottom)) }
+  :where(main:has(> .instrument)) .deck { display: flex; gap: 5px }
+  :where(main:has(> .instrument)) .stepper span { display: inline }
+  :where(main:has(> .instrument)) .gear { font-size: clamp(9px,2.2vw,11px); letter-spacing: 0 }
+  :where(main:has(> .instrument)) .assembly { top: 23svh; bottom: 6svh }
+  :where(main:has(> .instrument)) .assembly figure, :where(main:has(> .instrument)) .assembly figure.wide { max-height: 47cqh; width: min(95cqw,62cqh) }
+  :where(main:has(> .instrument)) .assembly figure.wide { width: min(95cqw,83cqh) }
+  :where(main:has(> .instrument)) .inset { bottom: 7svh }
+}
+
+@media (prefers-reduced-motion: reduce) and (orientation: landscape) and (max-height: 620px) {
+  :where(main:has(> .instrument)) { --deck: calc(104px + env(safe-area-inset-bottom)) }
+  :where(main:has(> .instrument)) .deck { display: grid; grid-template-columns: minmax(0,1fr) 34%; gap: 4px 4vw; grid-template-rows: 44px 44px; align-content: center }
+  :where(main:has(> .instrument)) .stepper span { display: inline }
+  :where(main:has(> .instrument)) .speedbox { grid-column: 2; grid-row: 1/3 }
+  :where(main:has(> .instrument)) .assembly figure, :where(main:has(> .instrument)) .assembly figure.wide { max-height: none; width: min(48cqw,133cqh) }
+  :where(main:has(> .instrument)) .assembly figure.wide { width: min(48cqw,177cqh) }
+  :where(main:has(> .instrument)) .inset { bottom: 2svh }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  :where(main:has(> .instrument)) .front-labels { display: block; font-size: 25px; letter-spacing: .9px }
+  :where(main:has(> .instrument)) .front-labels circle { r: 9px }
+  :where(main:has(> .instrument)) .front-labels path { stroke-width: 2 }
+  :where(main:has(> .instrument)) .control-row[data-cut=false] .mobile-notes { display: none }
+}
+
+@media (max-width: 768px) and (max-height: 650px) and (orientation: portrait) {
+  :where(main:has(> .instrument)) .telemetry { top: 2.6svh }
+  :where(main:has(> .instrument)) .meter .small { font-size: 8px }
+  :where(main:has(> .instrument)) .meters { gap: 4px }
+  :where(main:has(> .instrument)) .readout { font-size: 10px }
+}
