@@ -1,0 +1,442 @@
+.bench, .commission {
+  padding: clamp(4rem, 5.2vw, 6.25rem) var(--gutter);
+  font-size: clamp(.9375rem, 1.08vw, 1.125rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench {
+  --gap: clamp(2rem, 3.8vw, 5rem);
+  --line: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.interactive { min-width: 0 }
+
+.header, .title, .actions, .footer, .units, .presets, .reset, .draft, .copy, .footer a,
+.adjust div, .select, .toggle, .toggle span, .sheet summary, .key, .key span {
+  display: flex;
+  align-items: center;
+}
+
+.header, .title, .footer, .adjust div, .toggle, .sheet summary {
+  justify-content: space-between;
+}
+
+.header { align-items: flex-end; gap: 2rem }
+.chapter { display: flex; gap: .75em; margin-bottom: 1rem }
+.chapter span:first-child { color: var(--red-text) }
+.chapter span:nth-child(2) { color: var(--muted) }
+
+.intro {
+  color: var(--muted);
+  max-width: 39ch;
+  font-size: clamp(1rem, 1.22vw, 1.375rem);
+  text-wrap: pretty;
+}
+
+.units {
+  border: 1px solid var(--carbon);
+  font-size: .90625rem;
+  font-weight: 510;
+}
+
+.units button { min-height: 44px; padding: 0 1.15rem }
+.units button[aria-pressed="true"] { background: var(--carbon); color: var(--paper) }
+
+.presets {
+  gap: clamp(1rem, 3vw, 4rem);
+  border-bottom: 1px solid var(--carbon);
+  margin: clamp(2rem, 3vw, 3.5rem) 0 clamp(1.75rem, 2.5vw, 3rem);
+}
+
+.presets button {
+  position: relative;
+  min-height: 52px;
+  font-weight: 510;
+  color: var(--muted);
+}
+
+.presets button[aria-pressed="true"] { color: var(--carbon) }
+
+.presets button[aria-pressed]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--red);
+  scale: 0 1;
+}
+
+.presets button[aria-pressed="true"]::after { scale: 1 }
+
+.reset { margin-left: auto; gap: .5rem; font-size: .90625rem }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.bench h3, .static caption {
+  font-weight: 500;
+  font-size: clamp(1.375rem, 1.85vw, 2.375rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.grid h3 { margin-bottom: 1.25rem }
+
+.adjust div { gap: .35rem; min-height: 1.5rem }
+
+.adjust output, .toggle span {
+  font: 500 clamp(.8125rem, 1vw, 1.0625rem)/1.4 var(--mono);
+  letter-spacing: -.025em;
+}
+
+.adjust input {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: linear-gradient(to right, var(--carbon) var(--fill), var(--rule) var(--fill)) center / 100% 2px no-repeat;
+}
+
+.adjust input::-webkit-slider-thumb {
+  appearance: none;
+  height: 22px;
+  width: 10px;
+  background: var(--red);
+}
+
+.adjust input::-moz-range-thumb {
+  height: 22px;
+  width: 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+}
+
+.controls .adjust { margin-bottom: .75rem }
+
+.toggle, .select, .key {
+  width: 100%;
+  min-height: clamp(46px, 3.85vw, 66px);
+  border-bottom: var(--line);
+}
+
+.toggle span { gap: .75rem }
+.toggle span::after {
+  content: "";
+  width: 32px;
+  height: 17px;
+  border: 1px solid var(--muted);
+  background: linear-gradient(var(--muted) 0 0) left 2px center / 12px 11px no-repeat;
+}
+
+.toggle[aria-checked="true"] span::after {
+  border-color: var(--carbon);
+  background-color: var(--carbon);
+  background-image: linear-gradient(var(--paper) 0 0);
+  background-position: right 2px center;
+}
+
+.select {
+  position: relative;
+  gap: .5rem;
+  cursor: pointer;
+}
+
+.select select {
+  flex: 1;
+  height: clamp(45px, calc(3.85vw - 1px), 65px);
+  appearance: none;
+  text-align: right;
+  text-align-last: right;
+  font-weight: 500;
+  padding-right: 1.5rem;
+}
+
+.select svg { position: absolute; right: 0; pointer-events: none }
+.key { gap: 1.5rem }
+.key span { gap: .5rem }
+.key span::before { content: ""; width: 1.5rem; height: 2px; background: var(--carbon) }
+.key span:last-child::before { background: var(--red) }
+
+.diagram {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  overflow: visible;
+  font: 450 14px/1 var(--mono);
+  letter-spacing: -.03em;
+}
+
+.diagram text { fill: var(--muted) }
+
+.bench table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: clamp(.875rem, 1vw, 1.125rem);
+  font-family: var(--mono);
+}
+
+.bench tr { border-bottom: var(--line) }
+.bench th, .bench td { padding: .48em 0 }
+.bench th, .static caption { font-family: var(--sans) }
+.bench th { font-weight: 450 }
+.bench thead { color: var(--muted) }
+.bench th:first-child, .static caption { text-align: left }
+.bench td:last-child { color: var(--red-text) }
+.lap th[aria-current="true"] { color: var(--red-text) }
+.lap th[aria-current="true"]::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: .75rem;
+  height: 2px;
+  margin-left: .5rem;
+  background: var(--red);
+}
+
+.disclaimer, .plot p, .static p, .sheet p, .commission form > p {
+  color: var(--muted);
+  font-size: clamp(.875rem, 1vw, 1rem);
+}
+
+.plot p, .static p { margin-top: 1rem }
+.static { margin: 2rem 0; max-width: 50rem }
+.static caption { margin-bottom: 1rem }
+
+.comparison, .sheet {
+  border-top: 1px solid var(--carbon);
+  margin-top: clamp(2rem, 3.25vw, 4rem);
+  padding-top: clamp(1.5rem, 2.2vw, 3rem);
+}
+
+.title { gap: .75rem; flex-wrap: wrap }
+.title p { font-weight: 500 }
+
+.comparison dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 2rem;
+  gap: 1.25rem;
+}
+
+.comparison dt, .comparison small { color: var(--muted); font-size: .9375em }
+
+.comparison dd {
+  font-size: clamp(1.56rem, 2.45vw, 3.25rem);
+  letter-spacing: -.04em;
+  font-weight: 490;
+}
+
+.comparison small {
+  display: block;
+  font: 400 clamp(.875rem, 1vw, 1.0625rem)/1.4 var(--sans);
+  letter-spacing: -.01em;
+}
+
+.disclaimer { margin-top: 2rem }
+.actions { gap: 1rem }
+.actions h3 { margin-right: auto }
+.copy {
+  min-height: 48px;
+  padding: 0 1.25rem;
+  gap: 1.5rem;
+  border: 1px solid var(--carbon);
+  font-weight: 510;
+  font-size: .90625rem;
+}
+
+.sheet p:not(:empty) { margin-top: 1rem; text-align: right }
+.sheet textarea {
+  width: 100%;
+  margin-top: 1rem;
+  background: var(--stone);
+  padding: 1rem;
+  font-family: var(--mono);
+}
+
+.sheet details { margin-top: 1.25rem; border-bottom: var(--line) }
+.sheet summary { min-height: 52px; list-style: none; font-weight: 510 }
+.sheet summary::-webkit-details-marker { display: none }
+.sheet summary span { display: grid; align-items: center; color: var(--red-text) }
+.sheet summary span::before, .sheet summary span::after {
+  content: "";
+  grid-area: 1/1;
+  background: currentColor;
+  width: 18px;
+  height: 2px;
+}
+
+.sheet summary span::after { rotate: 90deg }
+.sheet [open] summary span::after { rotate: 0deg }
+
+.sheet dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding-bottom: 1.5rem;
+}
+
+.sheet dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .65rem 0;
+  border-top: var(--line);
+}
+
+.sheet dt { color: var(--muted) }
+.sheet dd { text-align: right }
+
+.commission, .footer { background: var(--stone) }
+.commission {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  column-gap: var(--gutter);
+  grid-template-rows: auto 1fr;
+}
+
+.commission h2 { max-width: 12ch }
+.commission .intro { margin: 1.5rem 0 .625rem }
+.commission form { grid-column: 2; grid-row: 1 / 3; padding-top: .25rem }
+.commission label { display: block; font-weight: 500 }
+
+.commission input, .commission textarea {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid var(--muted);
+  padding: .625rem 0;
+  min-height: 46px;
+  margin-bottom: 1.5rem;
+  font-size: max(1rem, 1em);
+  font-weight: 400;
+  resize: vertical;
+}
+
+.commission button { margin-top: 1.25rem }
+.reference {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--carbon);
+  padding-top: 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reference strong { font: 500 1.5rem/1.5 var(--mono) }
+.reference p + p { color: var(--muted); margin-top: .25rem }
+.draft, .footer a {
+  min-height: 44px;
+  gap: .75rem;
+  font-weight: 510;
+  text-decoration: none;
+}
+
+.draft { place-self: start; grid-column: 1 }
+.footer {
+  padding: 1.5rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  font-size: .9375rem;
+}
+
+@media (hover: hover) {
+  .presets button:hover, .draft:hover, .footer a:hover, .sheet summary:hover,
+  .select:hover, .toggle:hover, .units button[aria-pressed="false"]:hover { color: var(--red-text) }
+  .copy:hover { background: var(--carbon); color: var(--paper) }
+  .adjust input:hover::-webkit-slider-thumb { background: var(--red-text) }
+  .adjust input:hover::-moz-range-thumb { background: var(--red-text) }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle span::after { transition: background-position .18s var(--ease), background-color .18s }
+  .sheet summary span::after { transition: rotate .24s var(--ease) }
+  .presets button[aria-pressed]::after { transition: scale .24s var(--ease) }
+  .copy, .units button, .presets button { transition: background .18s, color .18s }
+  .reference { animation: stamp .32s var(--ease) }
+  @keyframes stamp {
+    from { translate: 0 -.4rem; opacity: 0 }
+    to { translate: 0 0; opacity: 1 }
+  }
+}
+
+@media (max-width: 1110px) {
+  .header { flex-wrap: wrap; gap: 1rem }
+  .header .intro { order: 1; flex-basis: 100%; max-width: none }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .controls {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .controls h3 { grid-column: 1 / -1 }
+  .controls .adjust { grid-column: 1 }
+  .controls .select { grid-column: 2; grid-row: 2; align-self: end }
+  .controls .select:nth-last-child(2) { grid-row: 3 }
+  .controls .select:last-child { grid-row: 4 }
+  .comparison dl { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+
+@media (max-width: 1040px) {
+  .bench, .commission { padding-block: clamp(2.75rem, 7vw, 4rem) }
+  .comparison dl { row-gap: 1.75rem }
+}
+
+@media (max-width: 735px) {
+  .header { display: grid }
+  .header .intro { order: initial }
+  .units { justify-self: start; margin-top: .5rem }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 .5rem;
+    margin-top: 1.25rem;
+  }
+  .presets button { line-height: 1.3; font-size: .875rem }
+  .presets { position: relative }
+  .presets .reset {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 1.25rem);
+    min-height: 46px;
+  }
+  .grid, .controls { display: block }
+  .grid section + section { margin-top: 2.75rem }
+  .grid h3 { font-size: 1.625rem; margin-bottom: .875rem }
+  .diagram { max-width: 27rem; margin-inline: auto }
+  .comparison dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .625rem; margin-top: 1.5rem }
+  .comparison dd { font-size: clamp(1.25rem, 6.1vw, 1.75rem) }
+  .comparison dt { font-size: .8125rem }
+  .comparison small { font-size: .8125rem }
+  .actions { display: grid; gap: .75rem }
+  .actions h3 { margin-bottom: .625rem }
+  .actions button { justify-content: space-between }
+  .sheet dl { grid-template-columns: minmax(0, 1fr); font-size: .875rem }
+  .static table { font-size: .8125rem }
+  .static th, .static td { padding-right: .125rem; padding-left: .125rem }
+  .commission { display: block }
+  .commission h2 { max-width: none }
+  .commission form { margin-top: 1.75rem }
+  .commission button { width: 100%; justify-content: space-between }
+  .commission .intro { margin-top: 1rem }
+  .draft { margin-top: 1rem }
+  .footer a { gap: .5rem; font-size: .875rem }
+}
+
+@media (max-width: 440px) {
+  .chapter { margin-bottom: .625rem }
+  .bench h2, .commission h2 { font-size: 9.65vw }
+  .units button { padding: 0 .875rem }
+}
+
+@media (max-width: 410px), (min-width: 736px) and (max-width: 800px), (min-width: 1111px) and (max-width: 1200px) {
+  .lap .adjust output { font-size: .75rem }
+}
+
+@media (max-width: 335px) {
+  .presets .reset { grid-column: 1 / -1; grid-row: 1; position: static }
+}
