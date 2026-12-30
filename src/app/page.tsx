@@ -1,3 +1,7 @@
+import Header from "@/components/Header"
+import Hero from "@/components/Hero"
+import VehicleSchema from "@/components/VehicleSchema"
+
 import StradaleInstrument from "@/components/StradaleInstrument"
 import { approach, profile, plates, model } from "@/components/instrument"
 import { presets, simulateBuild } from "@/engine/physics"
@@ -38,11 +42,18 @@ function Dossier() {
   )
 }
 
+export const metadata = { alternates: { canonical: "/" } }
+
 export default function Page() {
   return (
-    <main id="content" tabIndex={-1}>
-      <StradaleInstrument />
-      <Dossier />
-    </main>
+    <>
+      <VehicleSchema />
+      <Header />
+      <main id="content" tabIndex={-1}>
+        <Hero />
+        <StradaleInstrument />
+        <Dossier />
+      </main>
+    </>
   )
 }
