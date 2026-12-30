@@ -1,37 +1,36 @@
+import type { Metadata } from "next"
 import Link from "next/link"
-import { Arrow, Brand } from "@/components/Primitives"
-import { brand, hero, plates } from "@/components/instrument"
-import { missing } from "@/components/site"
+import { notFound, site } from "@/content"
 import styles from "./not-found.module.css"
 
-export const metadata = {
-  title: `${missing.title} — ${brand}`,
+export const metadata: Metadata = {
+  title: `${notFound.title} | ${site.name}`,
   description: null,
   openGraph: null,
-  twitter: null
+  twitter: null,
 }
 
 export default function NotFound() {
-  const diffuser = plates[2]
+  const { photo } = notFound
   return (
-    <>
-      <header className={styles.header}>
-        <Link href="/"><Brand /></Link>
-        <span className="eyebrow">{hero.serial}</span>
-      </header>
-      <main id="content" tabIndex={-1} className={styles.page}>
-        <div className={styles.message}>
-          <p className={styles.code}>{missing.code}</p>
-          <h1 className={`display ${styles.title}`}>{missing.title}</h1>
-          <Link className="action" href="/">
-            <Arrow direction="left" />
-            {missing.home}
-          </Link>
-        </div>
-        <div className={styles.photo}>
-          <img src={diffuser.src} alt={diffuser.alt} width="1152" height="864" fetchPriority="high" />
-        </div>
-      </main>
-    </>
+    <main id="content" tabIndex={-1} className={styles.page}>
+      <div className={styles.photo}>
+        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchPriority="high" />
+      </div>
+      <div className={styles.message}>
+        <p className={styles.code}>
+          {notFound.code}
+          <span>{notFound.title}</span>
+        </p>
+        <h1 className={styles.statement}>{notFound.statement}</h1>
+        <p className={styles.line}>{notFound.line}</p>
+        <Link href={notFound.home.href} className={styles.home}>
+          <svg aria-hidden="true" viewBox="0 0 24 10" width="24" height="10">
+            <path d="M24 5H1M6 .5 1 5l5 4.5" />
+          </svg>
+          {notFound.home.label}
+        </Link>
+      </div>
+    </main>
   )
 }
