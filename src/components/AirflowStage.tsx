@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties, type InputHTMLAttributes } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { aero, type Build } from "@/engine/physics"
 import { airflow, gallery, model, nav, plates, units } from "./instrument"
 import { flow } from "./AirflowStage.copy"
+import { useRange } from "./useRange"
 import Tunnel from "./tunnel/Tunnel"
 import styles from "./AirflowStage.module.css"
 
@@ -13,32 +14,6 @@ interface Props {
 }
 
 const modes = [flow.exterior, flow.compare, airflow.cutaway]
-
-// A native slider can emit input on first contact, before the browser knows
-// whether the visitor is scrolling the page. Wait for a tap or horizontal drag.
-function useRange(onValue: (value: number) => void): InputHTMLAttributes<HTMLInputElement> {
-  const touch = useRef<{ x: number, y: number, value?: number } | null>(null)
-  function commit() {
-    if (touch.current?.value !== undefined) onValue(touch.current.value)
-    touch.current = null
-  }
-  return {
-    onPointerDown(event) {
-      touch.current = event.pointerType === "touch" ? { x: event.clientX, y: event.clientY } : null
-    },
-    onPointerMove(event) {
-      const start = touch.current
-      if (start && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y) + 5) commit()
-    },
-    onPointerCancel() { touch.current = null },
-    onPointerUp: commit,
-    onChange(event) {
-      const value = event.target.valueAsNumber
-      if (touch.current) touch.current.value = value
-      else onValue(value)
-    },
-  }
-}
 
 function Telemetry({ build, imperial, speed, setSpeed }: Props) {
   const load = aero(build, speed)

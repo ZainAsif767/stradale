@@ -85,7 +85,7 @@ export default function Engineering() {
               <div className={styles.frame} style={{ "--ratio": i ? 4 / 3 : 16 / 9 } as CSSProperties}>
                 <Photograph plate={plate} index={i} />
                 {current === i && plate.targets.map(([x, y], n) => (
-                  <button key={n} {...highlight(i, n)} className={styles.marker} aria-label={plate.notes[n]}
+                  <button key={n} {...highlight(i, n)} className={styles.marker} aria-label={`${n + 1} ${plate.notes[n]}`}
                     style={{ left: x + "%", top: y + "%" }}>
                     <span className={styles.number}>{n + 1}</span>
                   </button>

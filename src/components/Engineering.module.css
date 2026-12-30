@@ -319,3 +319,7 @@
   .section h2 { font-size: 9.65vw }
   .interactive { margin-top: 1rem }
 }
+
+@media print {
+  .section { display: none }
+}

@@ -3,6 +3,7 @@ import { aero, reference, type Build } from "@/engine/physics"
 import { lapTime, type simulateLap } from "@/engine/telemetry"
 import { type Units } from "./instrument"
 import { setup, circuitName } from "./EngineeringBench.copy"
+import { useRange } from "./useRange"
 import styles from "./EngineeringBench.module.css"
 
 type AdjustmentProps = {
@@ -16,6 +17,7 @@ type AdjustmentProps = {
 }
 
 export function Adjustment({ id, label, min, max, value, readout, onChange }: AdjustmentProps) {
+  const input = useRange(onChange)
   return (
     <div className={styles.adjust}>
       <div>
@@ -24,7 +26,7 @@ export function Adjustment({ id, label, min, max, value, readout, onChange }: Ad
       </div>
       <input type="range" id={id} min={min} max={max} value={value}
         style={{ "--fill": 100 * (value - min) / (max - min) + "%" } as CSSProperties}
-        aria-valuetext={readout} onChange={event => onChange(event.target.valueAsNumber)} />
+        aria-valuetext={readout} {...input} />
     </div>
   )
 }

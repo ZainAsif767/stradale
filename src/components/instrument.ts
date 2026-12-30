@@ -46,9 +46,7 @@ export const bench = {
 }
 
 export const model = "Illustrative simplified engineering model"
-export const gears = ["Reveal", "Flow", "Engineering", "Setup"]
-export const stops = [0, 42, 72, 100]
-export const approach = "/tipo-01/hero-01-approach.jpg"
+const approach = "/tipo-01/hero-01-approach.jpg"
 export const profile = "/tipo-01/hero-02-profile.jpg"
 
 type Photograph = {

@@ -310,6 +310,10 @@
   .legend { min-height: 44px }
 }
 
-@media (scripting: none), print {
+@media (scripting: none) {
   .drag, .knob, .modes, .gauge, .pause { display: none }
+}
+
+@media print {
+  .section { display: none }
 }

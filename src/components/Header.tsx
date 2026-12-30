@@ -9,7 +9,7 @@ import styles from "./Header.module.css"
 const destinations = [...nav, commission]
 
 export default function Header() {
-  const [active, setActive] = useState<string>(nav[0].href)
+  const [active, setActive] = useState<string>()
   const header = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
 

@@ -130,7 +130,11 @@
   .home :global(.wordmark) { font-size: .815rem }
 }
 
+@media (scripting: none) and (max-width: 860px) {
+  .header { position: relative }
+}
+
 @media print {
-  .header { position: static }
+  .header { position: static; height: auto; padding: 0 }
   .menu, .nav, .commission { display: none }
 }

@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { Arrow, Brand } from "./Primitives"
-import { commission, nav } from "./instrument"
+import { Arrow } from "./Primitives"
+import { commission } from "./instrument"
 import { preview, sheetCopy } from "./EngineeringBench.copy"
 import styles from "./EngineeringBench.module.css"
 
@@ -59,38 +59,32 @@ export function CommissionPreview() {
   const [note, setNote] = useState("")
 
   return (
-    <>
-      <section id="commission" aria-labelledby="commission-title" className={styles.commission}>
-        <header className="align-in">
-          <p className={`eyebrow ${styles.chapter}`}><span>{preview.chapter}</span><span>/</span>{commission.label}</p>
-          <h2 className="display" id="commission-title">{commission.title}</h2>
-          <p className={`${styles.intro} ${styles.interactive}`}>{commission.description}</p>
-          <noscript><p className={styles.intro}>{preview.static}</p></noscript>
-        </header>
-        <form className={styles.interactive} onChange={() => setCode("")} onSubmit={event => {
-          event.preventDefault()
-          if (name.trim()) setCode("T01-" + crypto.getRandomValues(new Uint32Array(1))[0].toString(16).toUpperCase().padStart(8, "0"))
-        }}>
-          <label htmlFor="commission-name">{preview.name}</label>
-          <input id="commission-name" autoComplete="off" required maxLength={80} pattern=".*\S.*" value={name} onChange={event => setName(event.target.value)} />
-          <label htmlFor="commission-note">{preview.note}</label>
-          <textarea id="commission-note" rows={3} maxLength={500} value={note} onChange={event => setNote(event.target.value)} />
-          <p>{commission.privacy}</p>
-          <button className="action" type="submit">{preview.submit}<Arrow /></button>
-          <div role="status">
-            {code && <div className={styles.reference}>
-              <strong>{code}</strong>
-              <p>{name.trim()}</p>
-              {note && <p>{note}</p>}
-            </div>}
-          </div>
-        </form>
-        <a className={styles.draft} href={commission.mailto}>{commission.draft}<Arrow direction="up-right" size={18} /></a>
-      </section>
-      <footer className={styles.footer}>
-        <Brand />
-        <a href={nav[0].href}>{preview.top}<span className="round"><Arrow direction="up" /></span></a>
-      </footer>
-    </>
+    <section id="commission" aria-labelledby="commission-title" className={styles.commission}>
+      <header className="align-in">
+        <p className={`eyebrow ${styles.chapter}`}><span>{preview.chapter}</span><span>/</span>{commission.label}</p>
+        <h2 className="display" id="commission-title">{commission.title}</h2>
+        <p className={`${styles.intro} ${styles.interactive}`}>{commission.description}</p>
+        <noscript><p className={styles.intro}>{preview.static}</p></noscript>
+      </header>
+      <form className={styles.interactive} onChange={() => setCode("")} onSubmit={event => {
+        event.preventDefault()
+        if (name.trim()) setCode("T01-" + crypto.getRandomValues(new Uint32Array(1))[0].toString(16).toUpperCase().padStart(8, "0"))
+      }}>
+        <label htmlFor="commission-name">{preview.name}</label>
+        <input id="commission-name" autoComplete="off" required maxLength={80} pattern=".*\S.*" value={name} onChange={event => setName(event.target.value)} />
+        <label htmlFor="commission-note">{preview.note}</label>
+        <textarea id="commission-note" rows={3} maxLength={500} value={note} onChange={event => setNote(event.target.value)} />
+        <p>{commission.privacy}</p>
+        <button className="action" type="submit">{preview.submit}<Arrow /></button>
+        <div role="status">
+          {code && <div className={styles.reference}>
+            <strong>{code}</strong>
+            <p>{name.trim()}</p>
+            {note && <p>{note}</p>}
+          </div>}
+        </div>
+      </form>
+      <a className={styles.draft} href={commission.mailto}>{commission.draft}<Arrow direction="up-right" size={18} /></a>
+    </section>
   )
 }

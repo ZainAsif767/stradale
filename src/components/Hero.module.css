@@ -327,6 +327,5 @@
 }
 
 @media print {
-  .hero { height: 51vw; min-height: 0 }
-  .toolbar, .follow, .dialog { display: none }
+  .hero, .dialog { display: none }
 }

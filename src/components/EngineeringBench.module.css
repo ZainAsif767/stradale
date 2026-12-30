@@ -440,3 +440,35 @@
 @media (max-width: 335px) {
   .presets .reset { grid-column: 1 / -1; grid-row: 1; position: static }
 }
+
+@media (scripting: none) and (min-width: 736px) {
+  .commission { grid-template-rows: auto auto 1fr }
+  .commission header { display: contents }
+  .commission .chapter, .commission h2 { grid-column: 1 }
+  .commission h2 { grid-row: 2 / 4 }
+  .commission noscript { grid-column: 2; grid-row: 2 }
+  .commission .intro { margin-top: 0 }
+  .draft { grid-column: 2; grid-row: 3 }
+}
+
+@media print {
+  .commission, .footer, .interactive, .sheet textarea, .sheet summary, .sheet p,
+  .header .chapter { display: none }
+  .bench { background: white; padding: 0; font-size: 10pt }
+  .bench h2 { margin: 8pt 0; font-size: 24pt }
+  .disclaimer, .static p { margin-top: 8pt; font-size: 9pt }
+  .static { margin: 16pt 0; font-size: 9pt }
+  .static table { font-size: inherit }
+  .static caption { font-size: 14pt; margin-bottom: 6pt }
+  .sheet { margin-top: 12pt; padding-top: 0 }
+  .sheet details { margin: 0 }
+  .sheet details::details-content { content-visibility: visible }
+  .sheet dl { grid-template-columns: 1fr; padding: 0 }
+  .sheet dl div { padding: 3pt 0; break-inside: avoid }
+  .sheet dd { font-weight: 500 }
+}
+
+@media print and (scripting: none) {
+  .static { margin: 8pt 0 }
+  .sheet dl div { font-size: 9pt; padding: 1pt 0 }
+}
