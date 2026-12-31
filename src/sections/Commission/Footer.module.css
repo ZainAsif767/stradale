@@ -11,6 +11,19 @@
   font-size: 0.9375rem;
 }
 
+.credit {
+  grid-column: 1 / -1;
+}
+
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.credit a:hover {
+  color: var(--travertino);
+}
+
 @media (max-width: 1023.98px) {
   .footer > :nth-child(n + 3) {
     grid-column: 1 / -1;
